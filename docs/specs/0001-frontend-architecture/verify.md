@@ -101,12 +101,12 @@ _Verified 2026-11-29 by a scratch harness that ran the real `init_database` and 
 ## Step 9: boundary rule
 
 ### Commands
-- [ ] `pnpm lint` → 0 errors (warnings are fine) → AC-2
-- [ ] In `eslint.config.js`, `import-x/no-restricted-paths` is set to `'error'` with the five zones from child 0001 → AC-2
-- [ ] Add a scratch file `src/stores/zz-probe.ts` that imports `@/features/block-list/components/block-list`, run `npx eslint src/stores/zz-probe.ts` → `import-x/no-restricted-paths` error. Do the same from `src/features/settings/` importing `@/features/block-list/...`, and from `src/features/block-list/` importing `@/app/...` → error each time. Delete the scratch files → AC-2
-- [ ] `pnpm build` → zero errors → AC-1
-- [ ] `src/stores/app-store.ts` and `src/stores/history/history.ts` don't exist, and `find src/features -name "index.ts*"` prints nothing → AC-3
-- [ ] `react-hot-toast` is gone from `package.json`, and searching `src/` for it finds nothing → AC-2 (cleanup)
+- [x] `pnpm lint` → 0 errors (warnings are fine) → AC-2
+- [x] In `eslint.config.js`, `import-x/no-restricted-paths` is set to `'error'` with the five zones from child 0001 → AC-2
+- [x] Add a scratch file `src/stores/zz-probe.ts` that imports `@/features/block-list/components/block-list`, run `npx eslint src/stores/zz-probe.ts` → `import-x/no-restricted-paths` error. Do the same from `src/features/settings/` importing `@/features/block-list/...`, and from `src/features/block-list/` importing `@/app/...` → error each time. Delete the scratch files → AC-2
+- [x] `pnpm build` → zero errors → AC-1
+- [x] `src/stores/app-store.ts` and `src/stores/history/history.ts` don't exist, and `find src/features -name "index.ts*"` prints nothing → AC-3
+- [x] `react-hot-toast` is gone from `package.json`, and searching `src/` for it finds nothing → AC-2 (cleanup)
 - [ ] `npx shadcn add separator` (or any component you don't have yet) → the file lands in `src/components/ui/` and its `cn` import resolves. Remove it again if you don't want it → AC-9
 
 ### UI / manual (`pnpm tauri dev`)
