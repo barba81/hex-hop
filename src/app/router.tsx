@@ -1,14 +1,14 @@
-import App from "@/app/App";
+import App from "@/app/app";
 import GradientGeneratorPage from "@/app/routes/gradient-generator-page";
 import ImportExportPage from "@/app/routes/import-export-page";
 import PaletteGenerator from "@/app/routes/palette-generator-page";
-import { SettingsColorBlock } from "@/features/settings-page/color-block-settings-page/ui/settings-color-block";
-import { SettingsDanger } from "@/app/routes/settings-page/settings-danger";
-import { SettingsGradientBlock } from "@/app/routes/settings-page/settings-gradient-block";
-import { SettingsPaletteBlock } from "@/app/routes/settings-page/settings-palette-block";
-import SettingsPage from "@/features/settings-page/ui/settings-page";
+import { SettingsColorBlock } from "@/features/settings/components/settings-color-block";
+import { SettingsDanger } from "@/features/settings/components/settings-danger";
+import { SettingsGradientBlock } from "@/features/settings/components/settings-gradient-block";
+import { SettingsPaletteBlock } from "@/features/settings/components/settings-palette-block";
+import SettingsPage from "@/app/routes/settings-page";
 import { createBrowserRouter, isRouteErrorResponse, Navigate, useRouteError } from "react-router";
-import ClipboardPage from "@/features/block-list/clipboard-page";
+import ClipboardPage from "@/app/routes/clipboard-page";
 
 
 

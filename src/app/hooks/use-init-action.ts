@@ -1,11 +1,11 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { ColorCopyFormula } from "@/features/block-list/color-copy-list/color-copy-list";
-import type { BlockEntity } from "@/features/block-list/types/entity";
+import type { ColorCopyFormula } from "@/config/color-copy-formulas";
+import type { BlockEntity } from "@/types/block";
 import { moveWindow, Position } from "@tauri-apps/plugin-positioner";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
-import { useAppStore } from "@/shared/store/app-store";
-import { rootBlockId } from "@/shared/data/const-data";
-import { useAppInfoStore } from "@/shared/theme/app-status-store";
+import { useAppStore } from "@/stores/app-store";
+import { rootBlockId } from "@/config/constants";
+import { useAppInfoStore } from "@/stores/app-status-store";
 
 
 let isInitialized = false;
