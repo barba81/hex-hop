@@ -1,6 +1,4 @@
-import { invoke } from "@tauri-apps/api/core";
-import type { ColorCopyFormula } from "@/config/color-copy-formulas";
-import type { BlockEntity } from "@/types/block";
+import { startupApi } from "@/api/startup-api";
 import { moveWindow, Position } from "@tauri-apps/plugin-positioner";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { useAppStore } from "@/stores/app-store";
@@ -21,8 +19,8 @@ export const useInitializeApp = async () => {
 
 export const initData = async () => {
   const [blocks, allCopyFormulas] = await Promise.all([
-    invoke<BlockEntity[]>("load_state"),
-    invoke<ColorCopyFormula[]>("get_all_color_copy_formula"),
+    startupApi.loadState(),
+    startupApi.getAllCopyFormulas(),
   ]);
 
   useAppStore.setState((state) => {

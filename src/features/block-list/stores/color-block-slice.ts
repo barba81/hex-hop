@@ -10,7 +10,7 @@ import { Color } from "culori";
 import { nanoid } from "nanoid";
 
 interface IColorBlockInitialState {
-    blockPaletteList: Record<number, number[]>;
+    blockPaletteList: Record<string, number[]>;
     blocksById: Record<number, BlockEntity>;
     editedBlockId: number | null,
 
@@ -32,7 +32,7 @@ const initialState: IColorBlockInitialState = {
 }
 
 interface IColorBlockActions {
-    addNewColor: (stringColor: string, paletteId: number | null) => void;
+    addNewColor: (stringColor: string, paletteId: string | null) => void;
     handleColorChange: (stringColor: string) => void;
     setEditBlock: (blockId: number | null) => void;
 }
@@ -41,7 +41,7 @@ export type ColorBlockSlice = IColorBlockInitialState & IColorBlockActions;
 
 export const clipboardSlice: ImmerStateCreator<AppStore, ColorBlockSlice> = (set) => ({
     ...initialState,
-    addNewColor: async (stringColor: string, parentPaletteId: number | null) => {
+    addNewColor: async (stringColor: string, parentPaletteId: string | null) => {
         const stringColorMode = getColorMode(stringColor);
 
         if (!stringColorMode) {

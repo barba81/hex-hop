@@ -3,7 +3,7 @@ export type ColorData =  {
     g: number;
     b: number;
     alpha?: number;
-    parentPaletteId?: number;
+    parentPaletteId?: string;
     name: string
 }
 
@@ -22,6 +22,6 @@ export type ColorRequest = {
     g: number;
     b: number;
     alpha?: number;
-    parentPaletteId?: number;
+    parentPaletteId?: string;
     name: string
 }

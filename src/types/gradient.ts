@@ -6,7 +6,7 @@ export type GradientEntitySummary = {
     blockId:number;
     blockOrder: number;
     name: string;
-    parentPaletteId: number | null;
+    parentPaletteId: string | null;
 }
 
 

@@ -10,7 +10,7 @@ const DroppableLine = ({
 }: {
   blockId: number;
   id: string;
-  palette: number | null;
+  palette: string | null;
 }) => {
   const sourceDnd = useAppStore(state => state.sourceDnd);
      const disabledLogic = () => {

@@ -7,7 +7,7 @@ export type BlockEntity = (PaletteEntity | ColorEntity | GradientEntity);
 
 export type PaletteEntitySummary = {
     kind: "palette",
-    id: number;
+    id: string;
     blockId:number;
     blockOrder: number;
     name: string;
