@@ -15,6 +15,7 @@ use feat::color_service::color_service::*;
 use feat::gradient_service::gradient_service::*;
 use feat::load_state::load_state_service::*;
 use feat::palette_service::palette_service::*;
+use feat::setting_service::setting_service::*;
 use infra::data_seed::get_color_name_data;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -67,6 +68,11 @@ pub fn run() {
             get_all_color_copy_formula,
             delete_color_copy_formula,
             update_color_copy_formula,
+            restore_color_copy_formula,
+            get_setting,
+            set_setting,
+            delete_setting,
+            apply_block_changes,
         ])
         .plugin(tauri_plugin_prevent_default::debug())
         .plugin(tauri_plugin_os::init())

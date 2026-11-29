@@ -1,6 +1,8 @@
 use crate::{
     feat::block_service::{
-        model::block_update_model::{BlockUpdateModel, ReorderBlockUpdateModel},
+        model::block_update_model::{
+            BlockChangesModel, BlockUpdateModel, ReorderBlockUpdateModel,
+        },
         repo::{delete_repo, update_repo},
     },
     infra::error::TauriError,
@@ -68,7 +70,7 @@ pub async fn update_block(
 #[tauri::command]
 pub async fn update_blocks_parent(
     state: tauri::State<'_, DbState>,
-    palette_id: Option<i64>,
+    palette_id: Option<String>,
     block_ids: Vec<i64>,
 ) -> Result<(), TauriError> {
     update_repo::update_blocks_parent(palette_id, &block_ids, &state.pool).await?;
@@ -87,8 +89,28 @@ pub async fn update_block_order(
 #[tauri::command]
 pub async fn get_block_ids(
     state: tauri::State<'_, DbState>,
-    palette_id: Option<i64>,
+    palette_id: Option<String>,
 ) -> Result<Vec<i64>, TauriError> {
     let ids = update_repo::get_block_ids(palette_id, &state.pool).await?;
     Ok(ids)
+}
+
+#[tauri::command]
+pub async fn apply_block_changes(
+    state: tauri::State<'_, DbState>,
+    changes: BlockChangesModel,
+) -> Result<(), TauriError> {
+    let mut tx = state.pool.begin().await?;
+
+    delete_repo::soft_delete_blocks(&changes.restore, false, &mut *tx).await?;
+    for block_move in changes.moves {
+        update_repo::move_block(block_move.block_id, block_move.parent_palette_id, &mut *tx)
+            .await?;
+    }
+    update_repo::update_block_order(&changes.orders, &mut *tx).await?;
+    delete_repo::soft_delete_blocks(&changes.soft_delete, true, &mut *tx).await?;
+
+    tx.commit().await?;
+
+    Ok(())
 }

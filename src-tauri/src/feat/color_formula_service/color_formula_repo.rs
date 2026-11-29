@@ -134,3 +134,35 @@ where
 
     Ok(())
 }
+
+pub async fn restore_color_formula_repo<'a, E>(
+    color_formula_model_id: &str,
+    executor: E,
+) -> Result<(), sqlx::Error>
+where
+    E: sqlx::Executor<'a, Database = sqlx::Sqlite>,
+{
+    sqlx::query!(
+        r#"
+        UPDATE color_copy_formula
+        SET deleted = 0
+        WHERE id = $1
+        "#,
+        color_formula_model_id,
+    )
+    .execute(executor)
+    .await?;
+
+    Ok(())
+}
+
+pub async fn hard_delete_color_formulas_repo<'a, E>(executor: E) -> Result<(), sqlx::Error>
+where
+    E: sqlx::Executor<'a, Database = sqlx::Sqlite>,
+{
+    sqlx::query!("DELETE FROM color_copy_formula WHERE deleted = 1")
+        .execute(executor)
+        .await?;
+
+    Ok(())
+}

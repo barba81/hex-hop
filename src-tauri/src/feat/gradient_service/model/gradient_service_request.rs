@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "camelCase")]
 pub struct GradientRequest {
     pub name: String,
-    pub parent_palette_id: Option<i64>,
+    pub parent_palette_id: Option<String>,
     pub layers: Vec<GradientLayerRequest>,
 }
 

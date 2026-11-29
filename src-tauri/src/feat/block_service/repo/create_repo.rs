@@ -1,5 +1,5 @@
 pub async fn create_block<'a, E>(
-    parent_palette_id: Option<i64>,
+    parent_palette_id: Option<String>,
     executor: E,
 ) -> Result<i64, sqlx::Error>
 where

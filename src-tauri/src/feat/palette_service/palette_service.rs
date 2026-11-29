@@ -1,5 +1,6 @@
 use crate::feat::block_service::repo::update_repo::set_up_blocks_to_palette;
 use crate::feat::block_service::repo::update_repo::update_block;
+use crate::feat::block_service::repo::update_repo::update_block_order;
 use crate::feat::load_state::model::load_sate_data_mapper::build_all_gradients_response_fast;
 use crate::feat::palette_service::model::palette_create_model::PaletteCreateModel;
 use crate::feat::palette_service::model::palette_create_model::PaletteUpdateRequest;
@@ -18,7 +19,7 @@ use super::repo::*;
 pub async fn create_palette(
     state: tauri::State<'_, DbState>,
     palette: palette_create_model::PaletteCreateRequest,
-    parent_palette_id: Option<i64>,
+    parent_palette_id: Option<String>,
 ) -> Result<PaletteResponseModel, TauriError> {
     let palette_create_model = PaletteCreateModel { name: palette.name };
 
@@ -31,6 +32,7 @@ pub async fn create_palette(
         palette_create_repo::create_palette(&palette_create_model, block_id, &mut *tx).await?;
 
     set_up_blocks_to_palette(&palette_id, &palette.block_ids, &mut *tx).await?;
+    update_block_order(&palette.orders, &mut *tx).await?;
 
     // get
     let palette = palette_get_repo::get_palette_by_id(&palette_id, &mut *tx).await?;
@@ -143,13 +145,15 @@ pub async fn update_palette(
 ) -> Result<(), TauriError> {
     let mut tx = state.pool.begin().await?;
 
-    update_block(
-        palette_update.block_id,
-        palette_update.block_order,
-        palette_update.parent_palette_id,
-        &mut *tx,
-    )
-    .await?;
+    if let Some(block_order) = palette_update.block_order {
+        update_block(
+            palette_update.block_id,
+            block_order,
+            palette_update.parent_palette_id.clone(),
+            &mut *tx,
+        )
+        .await?;
+    }
 
     update_palette_repo(&palette_update, &mut *tx).await?;
 

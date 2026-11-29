@@ -49,7 +49,7 @@ pub async fn create_gradient(
 ) -> Result<String, TauriError> {
     let mut tx = state.pool.begin().await?;
 
-    let block_id = create_block(gradient.parent_palette_id, &mut *tx).await?;
+    let block_id = create_block(gradient.parent_palette_id.clone(), &mut *tx).await?;
     let gradient_id = gradient_create_repo::create_gradient(&gradient, block_id, &mut *tx).await?;
 
     let layers: Vec<gradient_create_model::GradientLayerCreateModel> = gradient

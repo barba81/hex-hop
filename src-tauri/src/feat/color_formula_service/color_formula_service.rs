@@ -3,7 +3,7 @@ use crate::{
         color_formula_model::ColorCopyFormulaModel,
         color_formula_repo::{
             create_color_formula, delete_color_formula_repo, get_all_color_formula_repo,
-            get_color_formula_repo, update_color_formula,
+            get_color_formula_repo, restore_color_formula_repo, update_color_formula,
         },
     },
     infra::error::TauriError,
@@ -47,4 +47,13 @@ pub async fn update_color_copy_formula(
     let formula = get_color_formula_repo(&color_copy_formula.id, &state.pool).await?;
 
     Ok(formula)
+}
+
+#[tauri::command]
+pub async fn restore_color_copy_formula(
+    state: tauri::State<'_, DbState>,
+    color_formula_id: String,
+) -> Result<(), TauriError> {
+    restore_color_formula_repo(&color_formula_id, &state.pool).await?;
+    Ok(())
 }

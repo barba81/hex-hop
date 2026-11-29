@@ -29,6 +29,7 @@ where
         "UPDATE block
          SET deleted = 1
          WHERE deleted = 0
+           AND id NOT IN (SELECT block_id FROM gradient)
          RETURNING id",
     )
     .fetch_all(executor)
