@@ -2,6 +2,7 @@ import GradientIcon from "@/components/icons/gradient-icon";
 import { Palette, TriangleAlert, TvMinimal } from "lucide-react";
 import { NavLink } from "react-router";
 import { gradientsEnabled } from "@/config/constants";
+import { SettingsRedoUndo } from "@/features/settings/components/settings-redo-undo";
 
 
 export const SettingsNavigator = () => {
@@ -53,6 +54,10 @@ export const SettingsNavigator = () => {
         <TriangleAlert size={15} />
         Danger
       </NavLink>
+
+      <div className="ml-auto">
+        <SettingsRedoUndo />
+      </div>
     </div>
   );
 };

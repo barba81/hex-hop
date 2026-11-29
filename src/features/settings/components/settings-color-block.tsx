@@ -5,7 +5,9 @@ import { ChevronDown, ChevronUp, Eye, EyeClosed, Plus } from "lucide-react";
 import { ColorFormulaCreator } from "@/features/settings/components/color-formula-creator";
 import { RestrictToVerticalAxis } from '@dnd-kit/abstract/modifiers';
 import { DynamicIconMapper } from "@/components/icons/icon-mapper";
-import { addNewColorCopyBlock, flipColorCopyBlockVisibility, setColorCopyFormulaActive } from "@/features/settings/stores/color-settings-actions";
+import { createFormula } from "@/features/settings/actions/create-formula";
+import { setActiveFormula } from "@/features/settings/actions/set-active-formula";
+import { toggleFormulaVisibility } from "@/features/settings/actions/update-formula";
 import { BaseOutlineBlock } from "@/components/drag-and-drop/base-outline-dnd-block";
 import { DragDots } from "@/components/drag-and-drop/drag-dots";
 import { defaultInputColor } from "@/config/constants";
@@ -38,7 +40,7 @@ export const ColorFormatBlock = ({ copyBlock, index }: { copyBlock: ColorCopyFor
     const { ref } = useSortable({ id: copyBlock.id, index: index, modifiers: [RestrictToVerticalAxis], });
     const colorCopyFormulaActiveId = useActiveCopyFormula()?.id;
 
-    return <div onClick={() => setColorCopyFormulaActive(copyBlock.id)} ref={ref}
+    return <div onClick={() => setActiveFormula(copyBlock.id)} ref={ref}
 
 
         className={` h-7 rounded-md w-full   shrink-0 relative flex flex-row items-stretch outline-2  overflow-hidden ${!copyBlock.enabled && "opacity-50"} 
@@ -61,7 +63,11 @@ export const ColorFormatBlock = ({ copyBlock, index }: { copyBlock: ColorCopyFor
 
                 <div className="flex items-center justify-center gap-1">
                     <div className="cursor-pointer border rounded-md hover:border-primary hover:bg-secondary p-0.5 "
-                        onClick={() => flipColorCopyBlockVisibility(copyBlock.id)}>
+                        onClick={(event) => {
+                            // The row's own click picks the formula; showing or hiding shouldn't.
+                            event.stopPropagation();
+                            void toggleFormulaVisibility(copyBlock.id);
+                        }}>
                         {copyBlock.enabled ? <Eye size={18} /> :
                             <EyeClosed size={18} />
                         }
@@ -82,7 +88,7 @@ const ColorFormatHeader = () => {
         <div className="text-sm">
             Color format formulas
         </div>
-        <Button variant='outline' size='icon-sm' onClick={async () => addNewColorCopyBlock()}>
+        <Button variant='outline' size='icon-sm' onClick={() => createFormula()}>
             <Plus />
         </Button>
 

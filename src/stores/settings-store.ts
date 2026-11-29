@@ -17,15 +17,18 @@ export const useSettingsStore = create<SettingsState>()(() => ({
 
 export const setFormulas = (copyFormulas: ColorCopyFormula[]) => useSettingsStore.setState({ copyFormulas });
 
-/** Replaces the formula with the same id, or adds it at the end. */
+/**
+ * Replaces the formula with the same id, or adds it before the first formula with a higher
+ * `formulaOrder`, so a restored formula comes back at its old place.
+ */
 export const upsertFormula = (formula: ColorCopyFormula) =>
   useSettingsStore.setState(({ copyFormulas }) => {
-    const exists = copyFormulas.some((x) => x.id === formula.id);
-    return {
-      copyFormulas: exists
-        ? copyFormulas.map((x) => (x.id === formula.id ? formula : x))
-        : [...copyFormulas, formula],
-    };
+    if (copyFormulas.some((x) => x.id === formula.id)) {
+      return { copyFormulas: copyFormulas.map((x) => (x.id === formula.id ? formula : x)) };
+    }
+    const index = copyFormulas.findIndex((x) => x.formulaOrder > formula.formulaOrder);
+    const at = index === -1 ? copyFormulas.length : index;
+    return { copyFormulas: [...copyFormulas.slice(0, at), formula, ...copyFormulas.slice(at)] };
   });
 
 export const removeFormula = (id: string) =>

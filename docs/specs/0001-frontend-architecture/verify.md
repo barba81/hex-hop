@@ -61,6 +61,27 @@ _Verified 2026-11-29 by a scratch harness that ran the real `init_database` and 
 - [x] Drag a color to the line right after where a hidden gradient sits, then restart → the color keeps the spot you dropped it in → AC-12, AC-16
 - [x] ⋮ → Clear All, then flip `gradientsEnabled` to `true` for one run → the gradients are still there (the clipboard skipped them) → AC-16
 
+## Step 7: settings
+
+### Commands
+- [x] `pnpm build` → zero errors → AC-1
+- [x] Search `src/` for `color-settings-actions` → no matches, the actions live in `features/settings/actions/` → AC-3
+
+### UI / manual (`pnpm tauri dev`, Settings → Color)
+- [ ] Click a formula row → it gets the outline and the editor shows it. Restart → the same formula is still active → AC-10
+- [ ] Click a formula row, then copy a color on the block list → it copies with that formula → AC-6, AC-10
+- [ ] Click + → a visible "New format" with `#RRGGBB` appears at the end. Undo → gone. Redo → back at the end. Restart → still there → AC-6, AC-7
+- [ ] Click the eye on a formula that isn't active → it fades. Undo → visible again. Redo → faded. Restart → still faded → AC-6, AC-7
+- [ ] Click the eye on the active formula → the outline moves to the first visible formula by order. Restart → that one is still active → AC-11
+- [ ] Delete the active formula (trash icon in the editor) → it's gone and the first visible formula is active. Undo → it's back at its old place in the list, and the fallback stays active. Restart → still the same → AC-6, AC-7, AC-11
+- [ ] Hide every formula → nothing has the outline, the editor says "Select one color formula", and copy on the block list is disabled. Restart → still disabled → AC-11
+- [ ] Make a settings change, then go to the block list and press its Undo → only block list steps undo. Back in settings, Undo → only the settings step undoes → AC-7
+- [ ] Click the eye twice quickly → it ends up as it started, and Undo twice walks back through both clicks → AC-12 (settings queue)
+- [ ] Make `update_color_copy_formula` fail (rename it in `lib.rs` for one run), click the eye → nothing changes, the toast says "Couldn't save the copy format. Try again.", the console shows the error → AC-8
+
+### Not built in this step
+- Editing a formula's name or text: `updateFormula(formula)` exists and is undoable, but the settings screen has no edit fields yet (the pencil icon does nothing). Needs a UI design → AC-6 (edit item)
+
 ## Acceptance-criteria coverage
 - AC-1 (frontend): `pnpm build` (step 5)
 - AC-3, AC-4, AC-5: old store and inline selector searches (step 5)
@@ -73,3 +94,4 @@ _Verified 2026-11-29 by a scratch harness that ran the real `init_database` and 
 - AC-15: purge on restart
 - AC-16: clipboard skips gradients
 - AC-16 (frontend): step 6 steps (gradients load, route and blocks hidden)
+- AC-6, AC-7 (settings items except edit), AC-10, AC-11 (frontend): step 7 manual steps

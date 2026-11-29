@@ -1,7 +1,7 @@
 import type { ColorCopyFormula } from "@/config/color-copy-formulas";
 import { useActiveCopyFormula } from "@/stores/settings-store";
 import { Edit2, FormInput, Trash2 } from "lucide-react";
-import { deleteColorCopyBlock } from "@/features/settings/stores/color-settings-actions";
+import { deleteFormula } from "@/features/settings/actions/delete-formula";
 
 const ColorFormulaTitle = ({ copyFormula }: { copyFormula: ColorCopyFormula }) => {
 
@@ -12,7 +12,7 @@ const ColorFormulaTitle = ({ copyFormula }: { copyFormula: ColorCopyFormula }) =
             </div>
             <div className="flex gap-2">
                 <Edit2 size={18} />
-                <Trash2 size={18}  onClick={()=> deleteColorCopyBlock(copyFormula.id) }/>
+                <Trash2 size={18}  onClick={()=> deleteFormula(copyFormula.id) }/>
             </div>
         </div>
     );

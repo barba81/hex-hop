@@ -10,11 +10,6 @@ export interface ColorCopyFormula {
     iconId: number|null
 }
 
-export const defaultColorCopyFormula:ColorCopyFormula = {
-  enabled: true, formulaName: "Tailwind2", iconId: 1, formulaOrder: 2, formula: "#RRGGBB",
-  id: ""
-};
-
 export const defaultColorCopyList: ColorCopyFormula[] = [
     { id: '1', enabled: true, formulaName: "CSS", iconId: 1,  formulaOrder: 0, formula: "rgb(r, g, b)" },
     { id: '2', enabled: true, formulaName: "HEX", iconId:  null, formulaOrder: 1, formula: "#RRGGBB" },
