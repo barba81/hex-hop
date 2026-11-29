@@ -12,10 +12,11 @@ where
 {
     let id = sqlx::query_scalar!(
         r#"
-        INSERT INTO palette (block_id, name) 
-        VALUES ($1, $2)   
+        INSERT INTO palette (id, block_id, name)
+        VALUES ($1, $2, $3)
         RETURNING id AS "id!"
         "#,
+        palette.id,
         block_id,
         palette.name,
     )

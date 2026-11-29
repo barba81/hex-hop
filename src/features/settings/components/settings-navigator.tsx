@@ -1,6 +1,7 @@
 import GradientIcon from "@/components/icons/gradient-icon";
 import { Palette, TriangleAlert, TvMinimal } from "lucide-react";
 import { NavLink } from "react-router";
+import { gradientsEnabled } from "@/config/constants";
 
 
 export const SettingsNavigator = () => {
@@ -17,16 +18,19 @@ export const SettingsNavigator = () => {
         Color
       </NavLink>
 
-      <NavLink
-        to="/settings/gradient-block"
+      {/* Hidden in the MVP (spec 0001, AC-16). */}
+      {gradientsEnabled ? (
+        <NavLink
+          to="/settings/gradient-block"
           className={({ isActive }) =>
-          `flex p-1.5 rounded-md gap-1.5 text-sm items-center cursor-pointer   ${isActive ? "bg-accent" : ""
-          }`
-        }
-      >
-        <GradientIcon size={15} />
-        Gradient
-      </NavLink>
+            `flex p-1.5 rounded-md gap-1.5 text-sm items-center cursor-pointer   ${isActive ? "bg-accent" : ""
+            }`
+          }
+        >
+          <GradientIcon size={15} />
+          Gradient
+        </NavLink>
+      ) : null}
 
       <NavLink
         to="/settings/palette-block"

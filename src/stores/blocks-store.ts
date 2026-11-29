@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
-import { rootBlockId } from "@/config/constants";
+import { useShallow } from "zustand/react/shallow";
+import { gradientsEnabled, rootBlockId } from "@/config/constants";
 import type { BlockEntity } from "@/types/block";
 
 export type LoadStatus = "loading" | "ready" | "error";
@@ -172,8 +173,14 @@ export const restoreBlocks = (snapshot: BlocksSnapshot) =>
 
 export const useBlock = (blockId: number) => useBlocksStore((state) => state.blocksById[blockId]);
 
+/** The ids shown in `parentKey`'s list. While gradients are hidden, gradient blocks are left out (they stay in the store). */
 export const useChildBlockIds = (parentKey: string) =>
-  useBlocksStore((state) => state.blockPaletteList[parentKey] ?? emptyIds);
+  useBlocksStore(
+    useShallow((state) => {
+      const ids = state.blockPaletteList[parentKey] ?? emptyIds;
+      return gradientsEnabled ? ids : ids.filter((id) => state.blocksById[id]?.kind !== "gradient");
+    }),
+  );
 
 export const useRootBlockIds = () => useChildBlockIds(rootBlockId);
 

@@ -21,7 +21,7 @@ pub async fn create_palette(
     palette: palette_create_model::PaletteCreateRequest,
     parent_palette_id: Option<String>,
 ) -> Result<PaletteResponseModel, TauriError> {
-    let palette_create_model = PaletteCreateModel { name: palette.name };
+    let palette_create_model = PaletteCreateModel { id: palette.id, name: palette.name };
 
     let mut tx = state.pool.begin().await?;
 

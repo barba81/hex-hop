@@ -9,6 +9,7 @@ import { SettingsPaletteBlock } from "@/features/settings/components/settings-pa
 import SettingsPage from "@/app/routes/settings-page";
 import { createBrowserRouter, isRouteErrorResponse, Navigate, useRouteError } from "react-router";
 import ClipboardPage from "@/app/routes/clipboard-page";
+import { gradientsEnabled } from "@/config/constants";
 
 
 
@@ -22,10 +23,8 @@ export const router = createBrowserRouter([
         index: true,
         element: <ClipboardPage />,
       },
-      {
-        path: "gradient",
-        element: <GradientGeneratorPage />,
-      },
+      // Hidden in the MVP (spec 0001, AC-16).
+      ...(gradientsEnabled ? [{ path: "gradient", element: <GradientGeneratorPage /> }] : []),
       {
         path: "palette",
         element: <PaletteGenerator />,
@@ -46,10 +45,7 @@ export const router = createBrowserRouter([
             path: "color-block",
             element: <SettingsColorBlock />,
           },
-          {
-            path: "gradient-block",
-            element: <SettingsGradientBlock />,
-          },
+          ...(gradientsEnabled ? [{ path: "gradient-block", element: <SettingsGradientBlock /> }] : []),
           {
             path: "palette-block",
             element: <SettingsPaletteBlock />,

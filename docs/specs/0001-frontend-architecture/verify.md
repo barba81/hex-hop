@@ -26,24 +26,40 @@ _Verified 2026-11-29 by a scratch harness that ran the real `init_database` and 
 - [x] Search outside the store files for `use(Blocks|Settings|AppStatus|BlockListUi|BlockListHistory)Store(` → no matches → AC-5
 
 ### UI / manual (`pnpm tauri dev`)
-- [ ] ⋮ → Add new palette → an empty "New palette" appears at the top. Undo → gone. Redo → back at the top. Restart → still there → AC-6, AC-7
-- [ ] Palette → Edit → type a new name → ✓ → the name shows. Restart → kept. Undo → old name. Redo → new name → AC-6, AC-7
-- [ ] Click a palette's chevron → it opens and shows its colors. Click again → it closes → AC-6
-- [ ] Drag a top level color to another spot → it lands there. Restart → same order. Undo → back where it was → AC-6, AC-12
-- [ ] Drag a color onto a palette block → it goes to the end of that palette. Drag a color onto a line inside an open palette → it lands at that line. Drag a color from a palette onto a top level line → it leaves the palette. Restart → all three kept → AC-6, AC-12
+- [x] ⋮ → Add new palette → an empty "New palette" appears at the top. Undo → gone. Redo → back at the top. Restart → still there → AC-6, AC-7
+- [x] Palette → Edit → type a new name → ✓ → the name shows. Restart → kept. Undo → old name. Redo → new name → AC-6, AC-7
+- [x] Click a palette's chevron → it opens and shows its colors. Click again → it closes → AC-6
+- [x] Drag a top level color to another spot → it lands there. Restart → same order. Undo → back where it was → AC-6, AC-12
+- [x] Drag a color onto a palette block → it goes to the end of that palette. Drag a color onto a line inside an open palette → it lands at that line. Drag a color from a palette onto a top level line → it leaves the palette. Restart → all three kept → AC-6, AC-12
 - [ ] Drag a palette onto a line inside another open palette, or onto a color → no drop highlight, nothing changes → AC-6 (drag rules)
-- [ ] Drag two blocks quickly one after the other → both moves land. Restart → the order matches the screen → AC-12
+- [x] Drag two blocks quickly one after the other → both moves land. Restart → the order matches the screen → AC-12
 - [ ] Color → Edit → change R and the name → wait a moment → ✓ → the color shows the new values. Undo once → both changes revert together. Redo → both come back → AC-6, AC-7
 - [ ] Color → Edit → change R → ✕ → the color shows its old values, and Undo has no new step for it → AC-7
 - [ ] Edit a color (✓), then drag it to a new spot, then Undo once → only the move is undone; the color keeps its new values → AC-7
-- [ ] Delete a palette that holds three colors → it and its colors vanish. Undo → all back in the same order. Restart → still there → AC-6, AC-7
+- [x] Delete a palette that holds three colors → it and its colors vanish. Undo → all back in the same order. Restart → still there → AC-6, AC-7
 - [ ] Open a palette, Edit a color inside it and change R, then delete that palette from its menu → the editor closes and the palette goes. Undo → the palette comes back. Undo again → the color's edit reverts → AC-7
-- [ ] ⋮ → Clear All → the list is empty. Undo → every block is back in order. Restart → still there → AC-6, AC-7
+- [x] ⋮ → Clear All → the list is empty. Undo → every block is back in order. Restart → still there → AC-6, AC-7
 - [ ] Make `apply_block_changes` fail (for example, rename it in `lib.rs` for one run), then drag a block → nothing moves, the toast says "Couldn't move the block. Try again.", the console shows the error → AC-8
 - [ ] Settings → the copy formula list still shows every formula, and the editor shows the active one → AC-6 (read only until step 7)
 
 ### Not built in this step
 - Drop a color on a color (make a palette) is switched off. The spec's `create_palette` contract can't save the new palette's position in the top level list; waiting on `/architect` → AC-6 (group item)
+
+## Step 6: hide gradients
+
+### Commands
+- [x] `pnpm build` → zero errors → AC-1
+- [x] Search `src/` for `gradientsEnabled` → it is `false` in `config/constants.ts`, and it gates the `/gradient` route, the settings `gradient-block` route, the header menu entry, the settings Gradient tab and `useChildBlockIds` → AC-16
+
+### UI / manual (`pnpm tauri dev`)
+- [x] Before starting, put one gradient block in the db (top level, and one inside a palette), for example with an older build or by inserting rows → setup for the steps below
+- [x] Start the app → the list loads with no error toast and no console error, and the gradient blocks are not shown (top level or inside the palette) → AC-16
+- [x] The palette's top bar shows only its colors, no gradient strip → AC-16
+- [x] Open the title bar menu → Clipboard, Palette, Settings, Export are there, Gradient is not → AC-16
+- [x] Settings → the tabs are Color, Palette, Danger, with no Gradient tab → AC-16
+- [x] If the db holds only gradients → the empty clipboard page shows → AC-16
+- [x] Drag a color to the line right after where a hidden gradient sits, then restart → the color keeps the spot you dropped it in → AC-12, AC-16
+- [x] ⋮ → Clear All, then flip `gradientsEnabled` to `true` for one run → the gradients are still there (the clipboard skipped them) → AC-16
 
 ## Acceptance-criteria coverage
 - AC-1 (frontend): `pnpm build` (step 5)
@@ -56,3 +72,4 @@ _Verified 2026-11-29 by a scratch harness that ran the real `init_database` and 
 - AC-12: `apply_block_changes` and `update_color` steps
 - AC-15: purge on restart
 - AC-16: clipboard skips gradients
+- AC-16 (frontend): step 6 steps (gradients load, route and blocks hidden)

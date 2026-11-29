@@ -17,6 +17,7 @@ import { useLocation, useNavigate } from "react-router";
 
 import GradientIcon from "@/components/icons/gradient-icon";
 import { Button } from "@/components/ui/button";
+import { gradientsEnabled } from "@/config/constants";
 
 const size = 15;
 
@@ -107,7 +108,10 @@ const DropDownHeader = () => {
 
       <DropdownMenuContent className="w-auto">
         <DropdownMenuGroup>
-          {Object.entries(ICON_MAP).map(([path, { icon, label }]) => (
+          {Object.entries(ICON_MAP)
+            // The gradient screen is hidden in the MVP (spec 0001, AC-16).
+            .filter(([path]) => gradientsEnabled || path !== "/gradient")
+            .map(([path, { icon, label }]) => (
             <DropdownMenuItem
               key={path}
               onClick={() => navigate(path)}
