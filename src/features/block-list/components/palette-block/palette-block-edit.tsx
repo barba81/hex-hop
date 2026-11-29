@@ -4,16 +4,17 @@ import type { ChangeEvent } from "react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useAppStore } from "@/stores/app-store";
+import { closeEditor } from "@/features/block-list/actions/edit-color";
+import { renamePalette } from "@/features/block-list/actions/rename-palette";
 
 type PaletteBlockEditParams = {
     paletteEntity: PaletteEntity
 };
 const PaletteBlockEdit = ({ paletteEntity }: PaletteBlockEditParams) => {
-    const setEditBlock = useAppStore((store) => store.setEditBlock);
     const [paletteUpdateEntity, setColorUpdateEntity] = useState(() => (toPaletteSummary(paletteEntity)));
-    const handleEdit = async () => {
-        setEditBlock(null);
+    const handleEdit = () => {
+        void closeEditor();
+        void renamePalette(paletteEntity.id, paletteUpdateEntity.name);
     };
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -37,7 +38,7 @@ const PaletteBlockEdit = ({ paletteEntity }: PaletteBlockEditParams) => {
             <Button onClick={() => handleEdit()} size='icon-sm' >
                 <Check />
             </Button>
-            <Button onClick={() => setEditBlock(null)} size='icon-sm' variant='destructive'>
+            <Button onClick={() => void closeEditor()} size='icon-sm' variant='destructive'>
                 <X />
             </Button>
         </div>);

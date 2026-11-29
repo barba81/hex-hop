@@ -6,48 +6,32 @@ import type { ReactNode } from "react";
 import type { DraggableData } from "@/types/drag-and-drop";
 import { distanceDetector } from "@/components/drag-and-drop/distance-detector";
 import { DragDots } from "@/components/drag-and-drop/drag-dots";
-import { useAppStore } from "@/stores/app-store";
 
 
 type BaseOutlineBlockParams = {
     block: GradientEntity | ColorEntity | PaletteEntity,
+    /** The screen decides which drops are allowed and passes the answer in. */
+    dropDisabled?: boolean,
     children: ReactNode;
 };
 
-export const BaseDraggableOutlineBlock = ({ block, children }: BaseOutlineBlockParams) => {
-    const sourceDnd = useAppStore(state => state.sourceDnd);
-   
-    const disabledLogic = () => {
-        // cannot drop on same blok
-        if (block.blockId === sourceDnd?.blockId) {return true;}
-        // cannot drop palette in block
-        if (block.kind != 'palette' && sourceDnd?.kind === 'palette') return true; 
-        // cannot drop palette in palette
-        if (block.kind === 'palette' && sourceDnd?.kind === 'palette') return true;
-        // cannot drop block in parent palette
-        if (block.kind === 'palette' && block.id === sourceDnd?.palette) return true; 
-
-        return block.kind === 'palette' ? false : block.parentPaletteId !== null;
-    }
+export const BaseDraggableOutlineBlock = ({ block, dropDisabled = false, children }: BaseOutlineBlockParams) => {
+    const data: DraggableData = {
+        blockId: block.blockId,
+        kind: block.kind === 'palette' ? 'palette' : "block",
+        palette: block.kind === 'palette' ? block.id : (block.parentPaletteId ?? null)
+    };
 
     const { ref: dragRef, handleRef } = useDraggable<DraggableData>({
         id: `drag:${block.blockId}`,
-        data: {
-            blockId: block.blockId,
-            kind: block.kind === 'palette' ? 'palette' : "block",
-            palette: block.kind === 'palette' ? block.id : block.parentPaletteId
-        }
+        data,
     });
 
     const { isDropTarget, ref: dropRef } = useDroppable<DraggableData>({
         id: `darg:${block.blockId}`,
         collisionDetector: distanceDetector,
-        disabled: disabledLogic(),
-        data: {
-            blockId: block.blockId,
-            kind: block.kind === 'palette' ? 'palette' : "block",
-            palette: block.kind === 'palette' ? block.id : block.parentPaletteId
-        }
+        disabled: dropDisabled,
+        data,
     });
 
     const setCombinedRef = (node: HTMLDivElement | null) => { dragRef(node); dropRef(node); };

@@ -1,4 +1,4 @@
-import { useAppInfoStore } from "@/stores/app-status-store";
+import { useAppInFocus } from "@/stores/app-status-store";
 import { Button } from "@base-ui/react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { cn } from "cn";
@@ -13,7 +13,7 @@ interface MacHeaderButtonProps {
 
 const MacHeaderButton = ({ disabledButtons = [] }: MacHeaderButtonProps) => {
   const appWindow = getCurrentWindow();
-  const appInFocus = useAppInfoStore((state) => state.appInFocus);
+  const appInFocus = useAppInFocus();
 
   const isCloseDisabled = !appInFocus || disabledButtons.includes("close");
   const isMinimizeDisabled = !appInFocus || disabledButtons.includes("minimize");

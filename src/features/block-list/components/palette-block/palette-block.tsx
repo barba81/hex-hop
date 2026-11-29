@@ -1,5 +1,9 @@
 import type { PaletteEntity } from "@/types/block";
-import { useAppStore } from "@/stores/app-store";
+import { togglePalette, useIsPaletteOpen } from "@/features/block-list/stores/block-list-ui-store";
+import { deleteBlocks } from "@/features/block-list/actions/delete-blocks";
+import { startEdit } from "@/features/block-list/actions/edit-color";
+import { useBlockDropDisabled, useLineDropDisabled } from "@/features/block-list/hooks/use-drop-disabled";
+import { useBlock, useChildBlockIds } from "@/stores/blocks-store";
 import { ChevronDown, Pen, Trash2 } from "lucide-react";
 import { gradientToCssString } from "@/utils/gradient-to-css-string";
 import React from "react";
@@ -15,11 +19,9 @@ type PaletteBoxParams = {
 };
 
 const PaletteTopBar = ({ blockId }: { blockId: number }) => {
-  const block = useAppStore(
-    state => state.blocksById[blockId]
-  );
+  const block = useBlock(blockId);
 
-  switch (block.kind) {
+  switch (block?.kind) {
     case "color":
       return (
         <div
@@ -51,7 +53,6 @@ type PaletteBlockBaseParams = {
 };
 
 const PaletteBlockBase = ({ colorBlocksId, paletteEntity, isOpen }: PaletteBlockBaseParams) => {
-  const togglePalette = useAppStore((store) => store.togglePalette);
   
   return <div className="grid grid-rows-2 w-full h-full overflow-hidden bg-background">
     <div className="bg-checkerboard flex w-full">
@@ -67,7 +68,7 @@ const PaletteBlockBase = ({ colorBlocksId, paletteEntity, isOpen }: PaletteBlock
       <Button
         size='icon-sm'
         variant='ghost'
-        onClick={() => togglePalette(paletteEntity.blockId)}
+        onClick={() => togglePalette(paletteEntity.id)}
         className=" hover:bg-secondary  flex items-center justify-center cursor-pointer"
       >
         <ChevronDown className="transition-transform duration-200" style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
@@ -84,15 +85,16 @@ type PaletteDropDownCardParams = {
 };
 
 const PaletteDropDownCard = ({ paletteEntity, colorBlocksId }: PaletteDropDownCardParams) => {
+  const lineDropDisabled = useLineDropDisabled(paletteEntity.id);
   return <div className="w-full dark:bg-neutral-900/70 rounded-b-md border-2 border-t-0 px-1">
     <div className="flex flex-col  border-neutral-700 ">
-      <DroppableLine id={`drop:start:${paletteEntity.id}`} blockId={-1} key='drop:start' palette={paletteEntity.id} />
+      <DroppableLine id={`drop:start:${paletteEntity.id}`} blockId={-1} key='drop:start' palette={paletteEntity.id} disabled={lineDropDisabled} />
       {
 
         colorBlocksId.map((blockId) => (
           <React.Fragment key={blockId}>
             <InnerBlock blockId={blockId} />
-            <DroppableLine id={`drop:${blockId}`} blockId={blockId} palette={paletteEntity.id} />
+            <DroppableLine id={`drop:${blockId}`} blockId={blockId} palette={paletteEntity.id} disabled={lineDropDisabled} />
           </React.Fragment>
         ))
       }
@@ -102,13 +104,13 @@ const PaletteDropDownCard = ({ paletteEntity, colorBlocksId }: PaletteDropDownCa
 
 
 const PaletteBlock = ({ paletteEntity }: PaletteBoxParams) => {
-  const colorBlocksId = useAppStore(state => state.blockPaletteList[paletteEntity.id]) ?? [];
-  const isOpen = useAppStore((state) => !!state.openPalette[paletteEntity.blockId]);
-    const setEditBlock = useAppStore((state) => state.setEditBlock);
+  const colorBlocksId = useChildBlockIds(paletteEntity.id);
+  const isOpen = useIsPaletteOpen(paletteEntity.id);
+  const dropDisabled = useBlockDropDisabled(paletteEntity);
 
   return <ContextMenu>
     <ContextMenuTrigger>
-      <BaseDraggableOutlineBlock block={paletteEntity} >
+      <BaseDraggableOutlineBlock block={paletteEntity} dropDisabled={dropDisabled}>
         <PaletteBlockBase colorBlocksId={colorBlocksId} paletteEntity={paletteEntity} isOpen={isOpen} />
       </BaseDraggableOutlineBlock>
       {isOpen ? <PaletteDropDownCard colorBlocksId={colorBlocksId} paletteEntity={paletteEntity} /> : null
@@ -116,7 +118,7 @@ const PaletteBlock = ({ paletteEntity }: PaletteBoxParams) => {
 
     </ContextMenuTrigger>
     <ContextMenuContent className="w-auto">
-      <ContextMenuItem className="gap-2" onClick={() => setEditBlock(paletteEntity.blockId)}>
+      <ContextMenuItem className="gap-2" onClick={() => startEdit(paletteEntity.blockId)}>
         <Pen className="size-4" />
         Edit
       </ContextMenuItem>
@@ -125,6 +127,7 @@ const PaletteBlock = ({ paletteEntity }: PaletteBoxParams) => {
       <ContextMenuItem
         variant="destructive"
         className="gap-2"
+        onClick={() => void deleteBlocks([paletteEntity.blockId])}
       >
         <Trash2 className="size-4" />
         Delete

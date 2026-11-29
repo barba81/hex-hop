@@ -6,7 +6,7 @@ const AddColorButton = () => {
   const {isColorValid, inputColor, addNewColorToClipboard} = useAddColorToClipboard();
 
   const handleOnClick = () => {
-    addNewColorToClipboard(inputColor, null);
+    addNewColorToClipboard(inputColor);
   }
 
   return (

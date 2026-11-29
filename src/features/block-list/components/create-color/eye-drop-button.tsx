@@ -21,7 +21,7 @@ const EyeDropButton = () => {
     const eyeDropper = new window.EyeDropper();
     try {
       const result = await eyeDropper.open();
-      addNewColorToClipboard(result.sRGBHex, null);
+      addNewColorToClipboard(result.sRGBHex);
     } catch (e) {
       console.error(e);
     }

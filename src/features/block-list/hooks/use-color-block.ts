@@ -1,7 +1,4 @@
-import { useAppStore } from "@/stores/app-store"
+import { deleteBlocks } from "@/features/block-list/actions/delete-blocks";
+import { startEdit } from "@/features/block-list/actions/edit-color";
 
-export const useColorBlock = () => {
-    const setEditBlock = useAppStore((state) => state.setEditBlock);
-    const deleteColorBlock = useAppStore((state) => state.deleteColorBlock);
-    return {setEditBlock, deleteColorBlock}
-}
+export const useColorBlock = () => ({ startEdit, deleteBlocks });

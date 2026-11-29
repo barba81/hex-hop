@@ -28,7 +28,7 @@ type Channel = {
   get: (color: any) => number;
 };
 
-type ColorFormat = {
+export type ColorFormat = {
   formatName: string;
   convert: (color: Color) => any;
   channels: Channel[];

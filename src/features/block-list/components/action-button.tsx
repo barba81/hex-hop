@@ -1,10 +1,10 @@
-import { useAppStore } from "@/stores/app-store";
+import { addPalette } from "@/features/block-list/actions/add-palette";
+import { clearClipboard } from "@/features/block-list/actions/delete-blocks";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { EllipsisVertical, Palette, Trash2 } from "lucide-react";
 
 export const ActionButton = () => {
-  const addNewPaletteToClipboard = useAppStore((store) => store.addNewPaletteToClipboard);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={
@@ -16,10 +16,7 @@ export const ActionButton = () => {
       <DropdownMenuContent className="w-auto">
         <DropdownMenuGroup>
           <DropdownMenuItem
-            onClick={() => {
-              addNewPaletteToClipboard([]);
-            }
-            }
+            onClick={() => void addPalette()}
           >
             <Palette />
             <span className="text-xs font-medium">
@@ -28,6 +25,7 @@ export const ActionButton = () => {
           </DropdownMenuItem>
           <DropdownMenuItem
             variant="destructive"
+            onClick={() => void clearClipboard()}
           >
             <Trash2 />
             <span className="text-xs font-medium">

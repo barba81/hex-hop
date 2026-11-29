@@ -1,29 +1,24 @@
 import { useDroppable } from "@dnd-kit/react";
 import { distanceDetector } from "@/components/drag-and-drop/distance-detector";
 import type { DraggableData } from "@/types/drag-and-drop";
-import { useAppStore } from "@/stores/app-store";
 
 const DroppableLine = ({
   id,
   blockId,
   palette,
+  disabled = false,
 }: {
   blockId: number;
   id: string;
   palette: string | null;
+  /** The screen decides which drops are allowed and passes the answer in. */
+  disabled?: boolean;
 }) => {
-  const sourceDnd = useAppStore(state => state.sourceDnd);
-     const disabledLogic = () => {
-        // cannot drop pallet in droppable palette
-        if (palette != null && sourceDnd?.kind==='palette') return true;
-        return false; 
-    }
- 
   const { isDropTarget, ref } = useDroppable<DraggableData>({
 
     id,
     collisionDetector: distanceDetector,
-    disabled: disabledLogic(),
+    disabled,
     data: {
       blockId,
       kind: "droppable",

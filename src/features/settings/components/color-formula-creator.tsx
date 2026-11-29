@@ -1,5 +1,5 @@
 import type { ColorCopyFormula } from "@/config/color-copy-formulas";
-import { useAppStore } from "@/stores/app-store";
+import { useActiveCopyFormula } from "@/stores/settings-store";
 import { Edit2, FormInput, Trash2 } from "lucide-react";
 import { deleteColorCopyBlock } from "@/features/settings/stores/color-settings-actions";
 
@@ -36,9 +36,6 @@ const ColorFormulaInputList = () => {
 
 
 
-const ColorFormulaTester = () => {
-
-}
 
 const ColorFormula = ({ copyFormula }: { copyFormula: ColorCopyFormula }) => {
     return (
@@ -62,7 +59,7 @@ const EmpytColorFormula = () => {
 }
 
 export const ColorFormulaCreator = () => {
-    const copyBlock = useAppStore((state) => state.copyCopyFormulas.find(x => x.id === state.colorCopyFormulaActiveId));
+    const copyBlock = useActiveCopyFormula() ?? undefined;
 
     return (
         <>

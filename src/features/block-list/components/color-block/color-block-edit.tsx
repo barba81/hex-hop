@@ -2,12 +2,13 @@ import { Check, RefreshCw, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { HexAlphaColorPicker } from "react-colorful";
 import type { ChangeEvent } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Button } from "@/components/ui/button";
-import { useAppStore } from "@/stores/app-store";
-import { ColorEntity } from "@/types/color";
+import { cancelColorEdit, changeEditedColor, finishColorEdit } from "@/features/block-list/actions/edit-color";
+import type { ColorValues } from "@/features/block-list/actions/edit-color";
+import type { ColorEntity } from "@/types/color";
 import { getSmartColorName } from "@/features/block-list/utils/create-color-name";
 import { colorEntityToColor, hexaToRgbaNormalized, toHex8 } from "@/features/block-list/utils/color-format-changer";
 
@@ -135,77 +136,68 @@ const ColorBoxPreview = ({
 };
 
 
-const ColorBlockEdit = ({ colorEntity }: ColorBlockEditParams) => {
-    const setEditBlock = useAppStore((store) => store.setEditBlock);
-    const [colorUpdateEntity, setColorUpdateEntity] = useState(
-        () => ({ ...colorEntity })
-    );
+type ColorDraft = Omit<ColorValues, "r" | "g" | "b" | "alpha"> & {
+    r: number | null;
+    g: number | null;
+    b: number | null;
+    alpha?: number | null;
+};
 
-    useEffect(() => {
-        setColorUpdateEntity({ ...colorEntity });
-    }, [colorEntity]);
+/** The draft as savable values, or `null` while a channel is not a number. */
+const toValues = ({ r, g, b, alpha, name }: ColorDraft): ColorValues | null =>
+    r === null || g === null || b === null || alpha === null ? null : { r, g, b, alpha, name };
+
+const ColorBlockEdit = ({ colorEntity }: ColorBlockEditParams) => {
+    // The edit session (actions/edit-color.ts) saves as you type; this is only the visible draft.
+    const [colorUpdateEntity, setColorUpdateEntity] = useState<ColorDraft>(() => ({
+        r: colorEntity.r,
+        g: colorEntity.g,
+        b: colorEntity.b,
+        alpha: colorEntity.alpha,
+        name: colorEntity.name,
+    }));
+
+    const updateDraft = (patch: Partial<ColorDraft>) => {
+        const next = { ...colorUpdateEntity, ...patch };
+        setColorUpdateEntity(next);
+        const values = toValues(next);
+        if (values) changeEditedColor(values);
+    };
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-
-        let parsedValue: string | number | null = value;
+        const num = parseFloat(value);
 
         if (["r", "g", "b"].includes(name)) {
-            const num = parseFloat(value);
-
-            const clamped = isNaN(num)
-                ? null
-                : Math.min(255, Math.max(0, num)) / 255;
-
-            parsedValue = clamped;
+            updateDraft({ [name]: isNaN(num) ? null : Math.min(255, Math.max(0, num)) / 255 });
         } else if (name === "a") {
-            const num = parseFloat(value);
-            parsedValue = isNaN(num) ? null : num;
+            updateDraft({ alpha: isNaN(num) ? null : num });
         }
-
-        setColorUpdateEntity((prev) => ({
-            ...prev,
-            [name]: parsedValue,
-        }));
     };
 
     const handleRefreshName = async () => {
         const newName = await getSmartColorName(
-            colorEntityToColor(colorUpdateEntity)
+            colorEntityToColor({ ...colorEntity, ...toValues(colorUpdateEntity) })
         );
-
-        setColorUpdateEntity((prev) => ({
-            ...prev,
-            name: newName,
-        }));
+        updateDraft({ name: newName });
     };
 
     const handleColorBox = (newColor: string) => {
         const color = hexaToRgbaNormalized(newColor);
-
-        setColorUpdateEntity((prev) => ({
-            ...prev,
-            ...color,
-        }));
+        if (color) updateDraft(color);
     };
 
-    const handleEdit = async () => {
-        // await updateColorBlock(
-        //     {
-        //         ...colorEntity,
-        //         ...colorUpdateEntity,
-        //     },
-        //     colorEntity
-        // );
-
-        setEditBlock(null);
+    const handleEdit = () => {
+        void finishColorEdit(toValues(colorUpdateEntity) ?? undefined);
     };
+
+    const preview = { ...colorEntity, ...toValues(colorUpdateEntity) };
 
     return (
         <div className="h-15 p-2 gap-2 shrink-0 rounded-md relative flex flex-row items-center outline-1 overflow-hidden bg-background">
 
             <ColorBoxPreview
-                color={toHex8(colorUpdateEntity)}
+                color={toHex8(preview)}
                 onChange={handleColorBox}
             />
 
@@ -238,7 +230,7 @@ const ColorBlockEdit = ({ colorEntity }: ColorBlockEditParams) => {
                     <Button
                         variant="destructive"
                         size="icon-xs"
-                        onClick={() => setEditBlock(null)}
+                        onClick={() => void cancelColorEdit()}
                     >
                         <X />
                     </Button>
@@ -255,12 +247,7 @@ const ColorBlockEdit = ({ colorEntity }: ColorBlockEditParams) => {
 
                         <ColorNameInput 
                             value={colorUpdateEntity.name ?? "Color name"}
-                            onChange={(value) =>
-                                setColorUpdateEntity((prev) => ({
-                                    ...prev,
-                                    name: value,
-                                }))
-                            }
+                            onChange={(value) => updateDraft({ name: value })}
                             onRefresh={handleRefreshName}
                         />
                     </div>

@@ -3,15 +3,15 @@ import { useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useAppStore } from "@/stores/app-store";
-import { GradientEntity, GradientEntitySummary } from "@/types/gradient";
+import { setEditBlock } from "@/features/block-list/stores/block-list-ui-store";
+import { toGradientSummary } from "@/types/gradient";
+import type { GradientEntity, GradientEntitySummary } from "@/types/gradient";
 
 type GradientBlockEditParams = {
     gradientEntity: GradientEntity
 };
 
 const GradientBlockEdit = ({ gradientEntity }: GradientBlockEditParams) => {
-    const setEditBlock = useAppStore((state) => state.setEditBlock);
     const [gradientUpdate, setColorUpdateEntity] = useState<GradientEntitySummary>(() => (toGradientSummary(gradientEntity)));
     const handleEdit = async () => {
         setEditBlock(null);

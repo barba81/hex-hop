@@ -1,4 +1,4 @@
-import { useAppStore } from "@/stores/app-store";
+import { useActiveCopyFormula, useCopyFormulas } from "@/stores/settings-store";
 import type { ColorCopyFormula } from "@/config/color-copy-formulas";
 import { useSortable } from '@dnd-kit/react/sortable';
 import { ChevronDown, ChevronUp, Eye, EyeClosed, Plus } from "lucide-react";
@@ -36,7 +36,7 @@ const ColorBlockPreview = () => {
 
 export const ColorFormatBlock = ({ copyBlock, index }: { copyBlock: ColorCopyFormula, index: number }) => {
     const { ref } = useSortable({ id: copyBlock.id, index: index, modifiers: [RestrictToVerticalAxis], });
-    const colorCopyFormulaActiveId = useAppStore((state) => state.colorCopyFormulaActiveId);
+    const colorCopyFormulaActiveId = useActiveCopyFormula()?.id;
 
     return <div onClick={() => setColorCopyFormulaActive(copyBlock.id)} ref={ref}
 
@@ -91,7 +91,7 @@ const ColorFormatHeader = () => {
 }
 
 export const ColorFormat = () => {
-    const copyList = useAppStore((state) => state.copyCopyFormulas);
+    const copyList = useCopyFormulas();
     return <div className=" px-1   bg-accent   rounded-md">
         <ColorFormatHeader />
         <div className="flex flex-col gap-1.5 pt-2 overflow-x-scroll h-40 px-1">

@@ -1,13 +1,10 @@
-import { useAppStore } from "@/stores/app-store";
+import { addColor } from "@/features/block-list/actions/add-color";
+import { setInputColor, useColorInputState } from "@/features/block-list/stores/block-list-ui-store";
+
+const addNewColorToClipboard = (color: string) => addColor(color);
 
 export const useAddColorToClipboard = () => {
-    const isColorValid = useAppStore((state) => state.isColorValid);
-    const inputColor = useAppStore((state) => state.inputColor);
-    const colorMode = useAppStore((state) => state.colorMode);
-    const lastValidColor = useAppStore((state) => state.lastValidColor);
+    const { isColorValid, inputColor, colorMode, lastValidColor } = useColorInputState();
 
-    const handleColorChange = useAppStore((state) => state.handleColorChange);
-    const addNewColorToClipboard = useAppStore((state) => state.addNewColor);
-
-    return { isColorValid, inputColor, colorMode, lastValidColor, handleColorChange, addNewColorToClipboard }
-}
+    return { isColorValid, inputColor, colorMode, lastValidColor, handleColorChange: setInputColor, addNewColorToClipboard };
+};

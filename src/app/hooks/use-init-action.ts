@@ -1,10 +1,9 @@
 import { startupApi } from "@/api/startup-api";
 import { moveWindow, Position } from "@tauri-apps/plugin-positioner";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
-import { useAppStore } from "@/stores/app-store";
-import { rootBlockId } from "@/config/constants";
-import { useAppInfoStore } from "@/stores/app-status-store";
-
+import { setAppInFocus } from "@/stores/app-status-store";
+import { setAll, setLoadStatus } from "@/stores/blocks-store";
+import { setActiveCopyFormulaId, setFormulas } from "@/stores/settings-store";
 
 let isInitialized = false;
 
@@ -17,32 +16,28 @@ export const useInitializeApp = async () => {
   await initAppEvent();
 };
 
+/** Loads blocks, copy formulas and the active formula together. Only fills the stores when all three succeed. Also the Retry handler. */
 export const initData = async () => {
-  const [blocks, allCopyFormulas] = await Promise.all([
-    startupApi.loadState(),
-    startupApi.getAllCopyFormulas(),
-  ]);
+  setLoadStatus("loading");
 
-  useAppStore.setState((state) => {
-    state.copyCopyFormulas = allCopyFormulas;
-    state.blockPaletteList[rootBlockId] = blocks.map((block) => block.blockId);
-    state.blocksById = {};
+  try {
+    const [blocks, copyFormulas, activeCopyFormulaId] = await Promise.all([
+      startupApi.loadState(),
+      startupApi.getAllCopyFormulas(),
+      startupApi.getActiveCopyFormulaId(),
+    ]);
 
-    for (const block of blocks) {
-      state.blocksById[block.blockId] = block;
-
-      if (block.kind === "palette" && block.blocks) {
-        state.blockPaletteList[block.id] = block.blocks.map((x) => x.blockId);
-        for (const innerBlock of block.blocks) {
-          state.blocksById[innerBlock.blockId] = innerBlock;
-        }
-      }
-    }
-  });
+    setFormulas(copyFormulas);
+    setActiveCopyFormulaId(activeCopyFormulaId);
+    setAll(blocks);
+  } catch (error) {
+    console.error("Couldn't load your colors", error);
+    setLoadStatus("error");
+  }
 };
 
 const initAppEvent = async () => {
   const appWindow = getCurrentWebviewWindow();
-  await appWindow.listen("tauri://focus", () => {useAppInfoStore.getState().setAppInFocus(true);});
-  await appWindow.listen("tauri://blur", () => {useAppInfoStore.getState().setAppInFocus(false);});
+  await appWindow.listen("tauri://focus", () => setAppInFocus(true));
+  await appWindow.listen("tauri://blur", () => setAppInFocus(false));
 };

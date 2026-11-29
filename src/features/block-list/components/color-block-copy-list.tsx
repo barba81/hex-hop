@@ -1,5 +1,6 @@
 import type { ColorCopyFormula } from "@/config/color-copy-formulas"
-import { useAppStore } from "@/stores/app-store"
+import { useEnabledCopyFormulas } from "@/stores/settings-store"
+import type { ColorEntity } from "@/types/color"
 
 
 interface ColorBlockCopyProps {
@@ -7,10 +8,10 @@ interface ColorBlockCopyProps {
     copyBlock: ColorCopyFormula,
 }
 
-const ColorCopyBlock = ({ colorEntity, copyBlock }: ColorBlockCopyProps) => {
+const ColorCopyBlock = ({ colorEntity: _colorEntity, copyBlock }: ColorBlockCopyProps) => {
     return (
         <div className="cursor-pointer">
-            { copyBlock.icon ? (
+            { copyBlock.iconId != null ? (
                 <div className="w-4">
                     {/* <Icon size={20} /> */}
                 </div>
@@ -30,7 +31,7 @@ interface ColorBlockCopyListProps {
 
 
 export const ColorBlockCopyList = (param: ColorBlockCopyListProps) => {
-    const copyList = useAppStore((state) => state.copyCopyFormulas);
+    const copyList = useEnabledCopyFormulas();
 
     return <div className="flex items-start flex-wrap  gap-1 w-30 px-1">
         {copyList.map((copyBlock) => {

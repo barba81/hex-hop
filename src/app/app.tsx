@@ -1,6 +1,6 @@
 import "@/app/globals.css";
-import { ThemeProvider } from "@/components/theme/theme-provider";
-import { Toaster } from "react-hot-toast";
+import { ThemeProvider, useTheme } from "@/components/theme/theme-provider";
+import { Toaster } from "sonner";
 import { Outlet } from "react-router";
 import { platform as getPlatform } from "@tauri-apps/plugin-os";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -10,14 +10,20 @@ import { useInitializeApp } from "@/app/hooks/use-init-action";
 
 const platform = getPlatform();
 
+// Sonner needs the theme passed in, since the app's own ThemeProvider owns it.
+const AppToaster = () => {
+  const { theme } = useTheme();
+  return <Toaster position="top-center" theme={theme} richColors />;
+};
+
 function HexHopApp() {
 useInitializeApp();
 
 
   return (
-    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme" >
+    <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme" >
       <TooltipProvider >
-        <Toaster position="top-center" />
+        <AppToaster />
         <div className={cn(
           "w-screen h-screen flex flex-col overflow-hidden  bg-stone-50/80 dark:bg-stone-800/80 ",
           platform === "macos" && "rounded-2xl "

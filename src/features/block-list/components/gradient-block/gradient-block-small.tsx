@@ -3,21 +3,21 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator,
 import { Copy, Pen, Trash2 } from "lucide-react";
 import { gradientToCssString } from "@/utils/gradient-to-css-string";
 import { BaseDraggableOutlineBlock } from "@/components/drag-and-drop/base-outline-dnd-block";
-import { useAppStore } from "@/stores/app-store";
+import { useBlockDropDisabled } from "@/features/block-list/hooks/use-drop-disabled";
 
 type GradientBoxParams = {
     gradientEntity: GradientEntity 
 };
 
 export const GradientBlockSmall = ({ gradientEntity: gradientEntity }: GradientBoxParams) => {
-    const setEditBlock = useAppStore((state) => state.setEditBlock);
 
     const gradientBackground = gradientToCssString(gradientEntity);
+    const dropDisabled = useBlockDropDisabled(gradientEntity);
 
     return (
         <ContextMenu>
             <ContextMenuTrigger>
-                <BaseDraggableOutlineBlock block={gradientEntity}>
+                <BaseDraggableOutlineBlock block={gradientEntity} dropDisabled={dropDisabled}>
                     <div className="w-full flex justify-between overflow-hidden bg-background">
                         <div className="w-9 bg-checkerboard">
                             <div

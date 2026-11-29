@@ -18,7 +18,38 @@ _Verified 2026-11-29 by a scratch harness that ran the real `init_database` and 
 - [x] Soft delete a block and a copy formula, restart → both rows are gone from the database for good (a palette takes its children with it) → AC-15
 - [x] With a gradient saved, `soft_delete_clipboard` → the returned ids don't include the gradient's block, and `load_state` still loads the gradient → AC-16
 
+## Step 5: block list actions
+
+### Commands
+- [x] `pnpm build` → tsc and vite build finish with zero errors → AC-1 (frontend)
+- [x] Search `src/` for `app-store`, `useAppStore`, `color-block-slice`, `settings-slice` → no matches → AC-3, AC-4
+- [x] Search outside the store files for `use(Blocks|Settings|AppStatus|BlockListUi|BlockListHistory)Store(` → no matches → AC-5
+
+### UI / manual (`pnpm tauri dev`)
+- [ ] ⋮ → Add new palette → an empty "New palette" appears at the top. Undo → gone. Redo → back at the top. Restart → still there → AC-6, AC-7
+- [ ] Palette → Edit → type a new name → ✓ → the name shows. Restart → kept. Undo → old name. Redo → new name → AC-6, AC-7
+- [ ] Click a palette's chevron → it opens and shows its colors. Click again → it closes → AC-6
+- [ ] Drag a top level color to another spot → it lands there. Restart → same order. Undo → back where it was → AC-6, AC-12
+- [ ] Drag a color onto a palette block → it goes to the end of that palette. Drag a color onto a line inside an open palette → it lands at that line. Drag a color from a palette onto a top level line → it leaves the palette. Restart → all three kept → AC-6, AC-12
+- [ ] Drag a palette onto a line inside another open palette, or onto a color → no drop highlight, nothing changes → AC-6 (drag rules)
+- [ ] Drag two blocks quickly one after the other → both moves land. Restart → the order matches the screen → AC-12
+- [ ] Color → Edit → change R and the name → wait a moment → ✓ → the color shows the new values. Undo once → both changes revert together. Redo → both come back → AC-6, AC-7
+- [ ] Color → Edit → change R → ✕ → the color shows its old values, and Undo has no new step for it → AC-7
+- [ ] Edit a color (✓), then drag it to a new spot, then Undo once → only the move is undone; the color keeps its new values → AC-7
+- [ ] Delete a palette that holds three colors → it and its colors vanish. Undo → all back in the same order. Restart → still there → AC-6, AC-7
+- [ ] Open a palette, Edit a color inside it and change R, then delete that palette from its menu → the editor closes and the palette goes. Undo → the palette comes back. Undo again → the color's edit reverts → AC-7
+- [ ] ⋮ → Clear All → the list is empty. Undo → every block is back in order. Restart → still there → AC-6, AC-7
+- [ ] Make `apply_block_changes` fail (for example, rename it in `lib.rs` for one run), then drag a block → nothing moves, the toast says "Couldn't move the block. Try again.", the console shows the error → AC-8
+- [ ] Settings → the copy formula list still shows every formula, and the editor shows the active one → AC-6 (read only until step 7)
+
+### Not built in this step
+- Drop a color on a color (make a palette) is switched off. The spec's `create_palette` contract can't save the new palette's position in the top level list; waiting on `/architect` → AC-6 (group item)
+
 ## Acceptance-criteria coverage
+- AC-1 (frontend): `pnpm build` (step 5)
+- AC-3, AC-4, AC-5: old store and inline selector searches (step 5)
+- AC-6, AC-7 (block list items except group into palette): step 5 manual steps
+- AC-12 (frontend): step 5 drag and restart steps
 - AC-1 (Rust side): `cargo check`
 - AC-8: formula restore step (the frontend part comes in steps 2, 4 and 5)
 - AC-10, AC-11: setting steps
