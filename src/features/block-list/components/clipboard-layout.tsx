@@ -7,8 +7,20 @@ import EyeDropButton from "@/features/block-list/components/create-color/eye-dro
 import ColorBoxPicker from "@/features/block-list/components/create-color/preview-color-box";
 import { RedoUndo } from "@/features/block-list/components/redo-undo";
 import { SearchBar } from "@/features/block-list/components/clipboard-header";
+import LoadErrorPage from "@/features/block-list/components/load-error-page";
+import { useBlocksLoadStatus } from "@/stores/blocks-store";
 
-const ClipboardLayout = () => {
+type ClipboardLayoutProps = {
+  /** Loads everything again. Passed in by the route page, so this feature never imports `app/`. */
+  onRetry: () => void;
+};
+
+const ClipboardLayout = ({ onRetry }: ClipboardLayoutProps) => {
+  const loadStatus = useBlocksLoadStatus();
+
+  // No header or create controls until the blocks loaded, so nothing writes over a missing list.
+  if (loadStatus === "error") return <LoadErrorPage onRetry={onRetry} />;
+  if (loadStatus === "loading") return <div className="h-full" aria-busy="true" />;
 
   return (
     <div className="h-full flex flex-col  overflow-auto">
@@ -29,4 +41,4 @@ const ClipboardLayout = () => {
   );
 };
 
-export default ClipboardLayout; 
+export default ClipboardLayout;

@@ -4,7 +4,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import "@/app/globals.css";
 import { formatHex8 } from "culori";
 import { useAddColorToClipboard } from "@/features/block-list/hooks/use-add-color-to-clipboard";
 

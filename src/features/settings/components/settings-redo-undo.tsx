@@ -6,11 +6,14 @@ import {
   useCanRedoSettings,
   useCanUndoSettings,
 } from "@/features/settings/stores/settings-history";
+import { useUndoRedoShortcuts } from "@/hooks/use-undo-redo-shortcuts";
 
 /** Undo and redo for settings only. They never touch the block list (AC-7). */
 export const SettingsRedoUndo = () => {
   const canUndo = useCanUndoSettings();
   const canRedo = useCanRedoSettings();
+
+  useUndoRedoShortcuts({ undo: undoSettings, redo: redoSettings, enabled: true });
 
   return (
     <div className="flex gap-1 items-center justify-center">

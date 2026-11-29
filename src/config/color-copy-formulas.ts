@@ -20,12 +20,12 @@ export const defaultColorCopyList: ColorCopyFormula[] = [
 type Channel = {
   channelName: string;
   formulaName: string;
-  get: (color: any) => number;
+  get: (color: Color) => number;
 };
 
 export type ColorFormat = {
   formatName: string;
-  convert: (color: Color) => any;
+  convert: (color: Color) => unknown;
   channels: Channel[];
 };
 

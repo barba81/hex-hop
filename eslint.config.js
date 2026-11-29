@@ -6,6 +6,8 @@ import tseslint from 'typescript-eslint';
 import react from 'eslint-plugin-react';
 import unusedImports from 'eslint-plugin-unused-imports';
 import unicorn from 'eslint-plugin-unicorn';
+import importX from 'eslint-plugin-import-x';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 
 export default [
   // Ignore generated/build files
@@ -14,6 +16,7 @@ export default [
       'dist/**',
       'src-tauri/**',
       'assets/**',
+      '.agents/**',
     ],
   },
 
@@ -110,6 +113,51 @@ export default [
               group: ['../**'],
               message:
                 'Use absolute imports (e.g., @/components/...) instead of relative parent paths.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  // Import boundaries: shared → features → app (spec 0001, child 0001)
+  {
+    files: ['src/**/*.{ts,tsx}'],
+
+    plugins: {
+      'import-x': importX,
+    },
+
+    settings: {
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({ project: './tsconfig.json' }),
+      ],
+    },
+
+    rules: {
+      'import-x/no-restricted-paths': [
+        'error',
+        {
+          zones: [
+            // features never import each other
+            { target: './src/features/block-list', from: './src/features', except: ['./block-list'] },
+            { target: './src/features/gradient-generator', from: './src/features', except: ['./gradient-generator'] },
+            { target: './src/features/settings', from: './src/features', except: ['./settings'] },
+            // features never import the app layer
+            { target: './src/features', from: './src/app' },
+            // shared code never imports features or app
+            {
+              target: [
+                './src/api',
+                './src/components',
+                './src/config',
+                './src/hooks',
+                './src/lib',
+                './src/stores',
+                './src/types',
+                './src/utils',
+              ],
+              from: ['./src/features', './src/app'],
             },
           ],
         },

@@ -82,6 +82,36 @@ _Verified 2026-11-29 by a scratch harness that ran the real `init_database` and 
 ### Not built in this step
 - Editing a formula's name or text: `updateFormula(formula)` exists and is undoable, but the settings screen has no edit fields yet (the pencil icon does nothing). Needs a UI design → AC-6 (edit item)
 
+## Step 8: load error and shortcuts
+
+### Commands
+- [x] `pnpm build` → zero errors → AC-1
+- [x] `npx eslint` on the changed files → zero errors → AC-2
+
+### UI / manual (`pnpm tauri dev`)
+- [x] Make `load_state` fail (rename it in `lib.rs` for one run) → the block list shows "Couldn't load your colors" and a Retry button, with no header actions and no create controls. The console shows the error → AC-13
+- [x] Do the same with `get_all_color_copy_formula`, then with `get_setting` → the same error screen each time → AC-13
+- [x] On the error screen, fix the cause, then click Retry → the blocks and copy formulas load and the create controls come back → AC-13
+- [x] On the block list, add a color, then press Ctrl+Z (Cmd+Z on macOS) → it's gone. Press Ctrl+Shift+Z → it's back → AC-14
+- [x] Type in the color input and press Ctrl+Z → only the text in the input changes, no block step is undone → AC-14
+- [ ] Open the color editor on a color, press Ctrl+Z → nothing is undone. Close the editor, press Ctrl+Z → the whole edit session undoes as one step → AC-7, AC-14
+- [x] In Settings → Color, hide a formula, press Ctrl+Z → it's visible again. Ctrl+Shift+Z → hidden again. No block list step changes → AC-7, AC-14
+- [x] On a QWERTZ keyboard layout, press the key labeled Z with Ctrl → it undoes (the shortcut follows the key label, not its position) → AC-14
+
+## Step 9: boundary rule
+
+### Commands
+- [ ] `pnpm lint` → 0 errors (warnings are fine) → AC-2
+- [ ] In `eslint.config.js`, `import-x/no-restricted-paths` is set to `'error'` with the five zones from child 0001 → AC-2
+- [ ] Add a scratch file `src/stores/zz-probe.ts` that imports `@/features/block-list/components/block-list`, run `npx eslint src/stores/zz-probe.ts` → `import-x/no-restricted-paths` error. Do the same from `src/features/settings/` importing `@/features/block-list/...`, and from `src/features/block-list/` importing `@/app/...` → error each time. Delete the scratch files → AC-2
+- [ ] `pnpm build` → zero errors → AC-1
+- [ ] `src/stores/app-store.ts` and `src/stores/history/history.ts` don't exist, and `find src/features -name "index.ts*"` prints nothing → AC-3
+- [ ] `react-hot-toast` is gone from `package.json`, and searching `src/` for it finds nothing → AC-2 (cleanup)
+- [ ] `npx shadcn add separator` (or any component you don't have yet) → the file lands in `src/components/ui/` and its `cn` import resolves. Remove it again if you don't want it → AC-9
+
+### UI / manual (`pnpm tauri dev`)
+- [ ] Open the color picker popover in the create color controls → it's styled as before (its extra `globals.css` import was removed; `app.tsx` still loads the file) → AC-6
+
 ## Acceptance-criteria coverage
 - AC-1 (frontend): `pnpm build` (step 5)
 - AC-3, AC-4, AC-5: old store and inline selector searches (step 5)
@@ -95,3 +125,5 @@ _Verified 2026-11-29 by a scratch harness that ran the real `init_database` and 
 - AC-16: clipboard skips gradients
 - AC-16 (frontend): step 6 steps (gradients load, route and blocks hidden)
 - AC-6, AC-7 (settings items except edit), AC-10, AC-11 (frontend): step 7 manual steps
+- AC-13, AC-14: step 8 manual steps
+- AC-2, AC-3, AC-9: step 9 commands
