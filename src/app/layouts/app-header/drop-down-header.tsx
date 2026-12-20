@@ -100,7 +100,7 @@ const DropDownHeader = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={
-        <Button className="text-xs gap-1 items-center" variant='outline' size='xs'>
+        <Button  variant='outline'>
           {activePage?.icon || <Clipboard />}
           {activePage?.shortLabel || "Color List"}
         </Button>
