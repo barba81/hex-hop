@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "bulletproof-react-patterns": {
+      "source": "grahamcrackers/skills",
+      "sourceType": "github",
+      "skillPath": "skills/bulletproof-react-patterns/SKILL.md",
+      "computedHash": "b471c7d186751e9893e61a4ee129bd3d4f329fbaa7d4d0305e31ad379f4246b1"
+    },
+    "shadcn": {
+      "source": "shadcn-ui/ui",
+      "sourceType": "github",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "computedHash": "7859e9a064940a1a0010c992b63e4633c4f5f39ed367a23c16f24029816b1703"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
+    },
+    "zustand": {
+      "source": "lobehub/lobehub",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/zustand/SKILL.md",
+      "computedHash": "2912a699fe18dad73b16512ffd856ab20e098bd5237b4a25163b22a16f1ce7fb"
+    }
+  }
+}

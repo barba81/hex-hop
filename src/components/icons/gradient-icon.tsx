@@ -1,9 +1,17 @@
-const GradientIcon = ({ 
-  color = "currentColor", 
-  size = 24, 
-  strokeWidth = 2, 
-  ...props 
-}) => {
+import type { SVGProps } from "react";
+
+type GradientIconProps = Omit<SVGProps<SVGSVGElement>, "color"> & {
+  color?: string;
+  size?: number | string;
+  strokeWidth?: number | string;
+};
+
+const GradientIcon = ({
+  color = "currentColor",
+  size = 24,
+  strokeWidth = 2,
+  ...props
+}: GradientIconProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg"
       width={size}
