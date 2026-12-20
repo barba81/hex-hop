@@ -11,7 +11,6 @@ import LoadErrorPage from "@/features/block-list/components/load-error-page";
 import { useBlocksLoadStatus } from "@/stores/blocks-store";
 
 type ClipboardLayoutProps = {
-  /** Loads everything again. Passed in by the route page, so this feature never imports `app/`. */
   onRetry: () => void;
 };
 
