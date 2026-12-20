@@ -30,7 +30,7 @@ const EyeDropButton = () => {
 
   return (
     <Button size='icon-sm' variant='outline' onClick={() => handleOnClick()} >
-      <Pipette strokeWidth={2} size={14} />
+      <Pipette  />
     </Button>
   );
 };

@@ -13,9 +13,7 @@ const AddColorButton = () => {
     <Button size='icon-sm'
       disabled={!isColorValid}
       variant={isColorValid ? "default" : "outline"}
-      className={`
-            ${isColorValid && "bg-green-400  dark:bg-green-900  hover:bg-green-400/50"} 
-          `}
+     
       onClick={() => handleOnClick()}
     >
       <Check strokeWidth={3.5} size={16} />
