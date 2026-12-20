@@ -7,6 +7,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "cn";
 import HeaderBar from "@/app/layouts/app-header/app-header-bar";
 import { useInitializeApp } from "@/app/hooks/use-init-action";
+import BigView from "@/app/layouts/big-view/big-view";
+import { useViewMode } from "@/stores/app-status-store";
 
 const platform = getPlatform();
 
@@ -18,6 +20,7 @@ const AppToaster = () => {
 
 function HexHopApp() {
 useInitializeApp();
+const viewMode = useViewMode();
 
 
   return (
@@ -29,7 +32,7 @@ useInitializeApp();
           platform === "macos" && "rounded-2xl "
         )}>
           <HeaderBar />
-          <Outlet />
+          {viewMode === "big" ? <BigView /> : <Outlet />}
         </div>
       </TooltipProvider>
     </ThemeProvider>

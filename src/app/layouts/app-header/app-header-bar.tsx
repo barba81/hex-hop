@@ -14,7 +14,7 @@ const HeaderBar = () => {
       data-tauri-drag-region
       className=" flex w-full justify-between items-center gap-2 select-none px-1 bg-background "
     >
-      {platform === "macos" && <MacHeaderButton disabledButtons={['maximize']}  />}
+      {platform === "macos" && <MacHeaderButton />}
       <div className={cn(" flex justify-center items-center gap-1",
         platform !== "macos" && "flex-row-reverse"
       )} >
