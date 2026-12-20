@@ -10,7 +10,7 @@ import SettingsPage from "@/app/routes/settings-page";
 import { createBrowserRouter, isRouteErrorResponse, Navigate, useRouteError } from "react-router";
 import ClipboardPage from "@/app/routes/clipboard-page";
 import { gradientsEnabled } from "@/config/constants";
-
+import QuickPalette from "@/app/routes/quick-page";
 
 
 export const router = createBrowserRouter([
@@ -23,9 +23,12 @@ export const router = createBrowserRouter([
         index: true,
         element: <ClipboardPage />,
       },
-      // Hidden in the MVP (spec 0001, AC-16).
       ...(gradientsEnabled ? [{ path: "gradient", element: <GradientGeneratorPage /> }] : []),
       {
+        path: "quick-palette",
+        element: <QuickPalette />,
+      },
+      { 
         path: "palette",
         element: <PaletteGenerator />,
       },
