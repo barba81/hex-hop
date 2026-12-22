@@ -2,16 +2,14 @@ import "@/app/globals.css";
 import { platform as getPlatform } from "@tauri-apps/plugin-os";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "cn";
-import HeaderBar from "@/app/layouts/app-header/app-header-bar";
-import { useInitializeApp } from "@/app/hooks/use-init-action";
-import BigView from "@/app/layouts/big-view/big-view";
+import HeaderBar from "@/app/header-bar";
+import BigView from "@/app/big-view/big-view";
 import { useViewMode } from "@/stores/app-status-store";
-import ClipboardPage from "@/app/views/clipboard-page";
+import QuickView from "@/app/quick-view";
 
 const platform = getPlatform();
 
 function HexHopApp() {
-  useInitializeApp();
   const viewMode = useViewMode();
 
   return (
@@ -21,7 +19,7 @@ function HexHopApp() {
         platform === "macos" && "rounded-2xl "
       )}>
         <HeaderBar />
-        {viewMode === "big" ? <BigView /> : <ClipboardPage />}
+        {viewMode === "big" ? <BigView /> : <QuickView />}
       </div>
     </TooltipProvider>
   );

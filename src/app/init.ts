@@ -6,12 +6,8 @@ import { setWindowFocusAttribute } from "@/lib/window-focus";
 import { setAll, setLoadStatus } from "@/stores/blocks-store";
 import { setActiveCopyFormulaId, setFormulas } from "@/stores/settings-store";
 
-let isInitialized = false;
-
-export const useInitializeApp = async () => {
-  if (isInitialized) return;
-  isInitialized = true;
-
+/** Runs once from main.tsx, before the first render: places the window, loads data, wires window events. */
+export const initApp = async () => {
   await moveWindow(Position.TopRight);
   await initData();
   await initAppEvent();

@@ -5,7 +5,7 @@ import { startEdit } from "@/features/block-list/actions/edit-color";
 import { useBlockDropDisabled, useLineDropDisabled } from "@/features/block-list/hooks/use-drop-disabled";
 import { useBlock, useChildBlockIds } from "@/stores/blocks-store";
 import { ChevronDown, Pen, Trash2 } from "lucide-react";
-import { gradientToCssString } from "@/utils/gradient-to-css-string";
+import { gradientToCssString } from "@/lib/gradient-to-css-string";
 import React from "react";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from "@/components/ui/context-menu";
 import { Button } from "@/components/ui/button";

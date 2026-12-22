@@ -1,7 +1,7 @@
 import type { GradientEntity } from "@/types/gradient";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from "@/components/ui/context-menu";
 import { Copy, Pen, Trash2 } from "lucide-react";
-import { gradientToCssString } from "@/utils/gradient-to-css-string";
+import { gradientToCssString } from "@/lib/gradient-to-css-string";
 import { BaseDraggableOutlineBlock } from "@/components/drag-and-drop/base-outline-dnd-block";
 import { useBlockDropDisabled } from "@/features/block-list/hooks/use-drop-disabled";
 

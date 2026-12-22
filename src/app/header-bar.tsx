@@ -1,12 +1,14 @@
 import { platform as getPlatform } from "@tauri-apps/plugin-os";
-import MacHeaderButton from "@/app/layouts/app-header/mac-header-button";
-import WindowsHeaderButton from "@/app/layouts/app-header/windows-header-button";
+import MacHeaderButton from "@/components/window-controls/mac-header-button";
+import WindowsHeaderButton from "@/components/window-controls/windows-header-button";
+import { useViewMode } from "@/stores/app-status-store";
 import { cn } from "cn";
 import { ThemeToggleButton } from "@/components/theme/theme-toggle";
 
 const platform = getPlatform();
 
 const HeaderBar = () => {
+  const isBigView = useViewMode() === "big";
 
   return (
     <div
@@ -19,7 +21,13 @@ const HeaderBar = () => {
       )} >
         <ThemeToggleButton />
       </div>
-      {platform !== "macos" && <WindowsHeaderButton />}
+      {platform !== "macos" && (
+        <WindowsHeaderButton
+          isMaximized={isBigView}
+          maximizeLabel="Switch to big view"
+          restoreLabel="Switch to quick view"
+        />
+      )}
     </div>
   );
 };

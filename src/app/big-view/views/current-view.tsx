@@ -1,9 +1,9 @@
-import ClipboardPage from "@/app/views/clipboard-page";
-import GradientGeneratorPage from "@/app/views/gradient-generator-page";
-import ImportExportPage from "@/app/views/import-export-page";
-import PaletteGenerator from "@/app/views/palette-generator-page";
-import QuickPalette from "@/app/views/quick-page";
-import SettingsPage from "@/app/views/settings-page";
+import QuickView from "@/app/quick-view";
+import GradientGeneratorPage from "@/app/big-view/views/gradient-generator-page";
+import ImportExportPage from "@/app/big-view/views/import-export-page";
+import PaletteGenerator from "@/app/big-view/views/palette-generator-page";
+import QuickPalette from "@/app/big-view/views/quick-page";
+import SettingsPage from "@/app/big-view/views/settings-page";
 import { gradientsEnabled } from "@/config/constants";
 import { useView } from "@/stores/view-store";
 
@@ -13,10 +13,10 @@ const CurrentView = () => {
 
   switch (view) {
     case "clipboard":
-      return <ClipboardPage />;
+      return <QuickView />;
     case "gradient":
       // Hidden in the MVP (spec 0001, AC-16).
-      return gradientsEnabled ? <GradientGeneratorPage /> : <ClipboardPage />;
+      return gradientsEnabled ? <GradientGeneratorPage /> : <QuickView />;
     case "palette":
       return <PaletteGenerator />;
     case "quick-palette":

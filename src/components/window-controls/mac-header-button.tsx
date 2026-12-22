@@ -10,6 +10,7 @@ const commonButtonStyles = "cursor-pointer w-3.5 h-3.5 border-[0.5px] rounded-fu
 // `!` so app-blur wins over group-hover:flex: no icons on hover while the window is out of focus.
 const iconStyles = "items-center justify-center app-blur:hidden!";
 
+/** Close, minimize and maximize buttons in the macOS style, for a frameless Tauri window. */
 interface MacHeaderButtonProps {
   disabledButtons?: ("close" | "minimize" | "maximize")[];
 }
