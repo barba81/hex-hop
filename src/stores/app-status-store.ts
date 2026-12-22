@@ -6,7 +6,6 @@ export type ViewMode = "quick" | "big";
 
 type AppStatusState = {
   viewMode: ViewMode;
-  /** True while either screen's write queue has work waiting or running. */
   unSavedStatus: boolean;
 };
 
