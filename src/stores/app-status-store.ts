@@ -18,7 +18,11 @@ export const useAppStatusStore = create<AppStatusState>()(() => ({
 
 /* ------------------------------ actions ------------------------------ */
 
-export const setAppInFocus = (appInFocus: boolean) => useAppStatusStore.setState({ appInFocus });
+/** Also mirrors focus onto <html data-app-focus>, which drives the app-blur: Tailwind variant. */
+export const setAppInFocus = (appInFocus: boolean) => {
+  document.documentElement.dataset.appFocus = String(appInFocus);
+  useAppStatusStore.setState({ appInFocus });
+};
 
 export const setViewMode = (viewMode: ViewMode) => useAppStatusStore.setState({ viewMode });
 
@@ -32,8 +36,6 @@ export const setQueueBusy = (queueName: string, busy: boolean) => {
 };
 
 /* ------------------------------ selector hooks ------------------------------ */
-
-export const useAppInFocus = () => useAppStatusStore((state) => state.appInFocus);
 
 export const useViewMode = () => useAppStatusStore((state) => state.viewMode);
 

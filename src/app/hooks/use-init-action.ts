@@ -38,6 +38,8 @@ export const initData = async () => {
 
 const initAppEvent = async () => {
   const appWindow = getCurrentWebviewWindow();
+  // Read the current focus first, so the window starts in the right state before any event.
+  setAppInFocus(await appWindow.isFocused());
   await appWindow.listen("tauri://focus", () => setAppInFocus(true));
   await appWindow.listen("tauri://blur", () => setAppInFocus(false));
 

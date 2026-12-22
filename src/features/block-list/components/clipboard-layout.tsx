@@ -22,7 +22,8 @@ const ClipboardLayout = ({ onRetry }: ClipboardLayoutProps) => {
   if (loadStatus === "loading") return <div className="h-full" aria-busy="true" />;
 
   return (
-    <div className="h-full flex flex-col  overflow-auto">
+    // TEST of the app-blur: variant: fades and desaturates the view while the window is out of focus.
+    <div className="h-full flex flex-col  overflow-auto transition-[opacity,filter] duration-200 app-blur:opacity-50 app-blur:grayscale">
       <div className="w-full  flex gap-2  items-center justify-between bg-background p-1  ">
         <RedoUndo/>
         <SearchBar />

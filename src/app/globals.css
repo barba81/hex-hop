@@ -15,6 +15,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Window out of focus, set on <html> by setAppInFocus. Plain classes are the focused look; use like dark: e.g. bg-white app-blur:bg-stone-100 */
+@custom-variant app-blur (&:where([data-app-focus="false"], [data-app-focus="false"] *));
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Inter Variable', sans-serif;
