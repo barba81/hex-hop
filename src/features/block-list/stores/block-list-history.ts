@@ -1,4 +1,3 @@
-import { toast } from "sonner";
 import { maxHistory } from "@/config/constants";
 import { createSerialQueue } from "@/lib/serial-queue";
 import { setQueueBusy } from "@/stores/app-status-store";
@@ -14,7 +13,7 @@ const useBlockListHistory = createCommandStore({ maxHistory, queue: blockListQue
 /**
  * Runs an undoable block list action in the queue. `task` reads the stores and builds its
  * backend payload inside the queue, so it starts from the last saved state. On failure the
- * stores stay untouched, the error is logged, and a toast names the action.
+ * stores stay untouched and the error is logged.
  */
 export const runBlockListAction = (label: string, task: () => Promise<void>) =>
   blockListQueue.run(async () => {
@@ -22,7 +21,6 @@ export const runBlockListAction = (label: string, task: () => Promise<void>) =>
       await task();
     } catch (error) {
       console.error(`Couldn't ${label}`, error);
-      toast.error(`Couldn't ${label}. Try again.`);
     }
   });
 

@@ -1,4 +1,3 @@
-import { toast } from "sonner";
 import { maxHistory } from "@/config/constants";
 import { createSerialQueue } from "@/lib/serial-queue";
 import { setQueueBusy } from "@/stores/app-status-store";
@@ -13,8 +12,7 @@ const useSettingsHistory = createCommandStore({ maxHistory, queue: settingsQueue
 
 /**
  * Runs a settings action in the queue. `task` reads the stores inside the queue, so it starts
- * from the last saved state. On failure the stores stay untouched, the error is logged, and a
- * toast names the action.
+ * from the last saved state. On failure the stores stay untouched, and the error is logged.
  */
 export const runSettingsAction = (label: string, task: () => Promise<void>) =>
   settingsQueue.run(async () => {
@@ -22,7 +20,6 @@ export const runSettingsAction = (label: string, task: () => Promise<void>) =>
       await task();
     } catch (error) {
       console.error(`Couldn't ${label}`, error);
-      toast.error(`Couldn't ${label}. Try again.`);
     }
   });
 

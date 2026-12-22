@@ -1,4 +1,3 @@
-import { toast } from "sonner";
 import { colorFormulaApi } from "@/features/settings/api/color-formula-api";
 import { pickActiveCopyFormula, setActiveCopyFormulaId, useSettingsStore } from "@/stores/settings-store";
 
@@ -8,7 +7,7 @@ import { pickActiveCopyFormula, setActiveCopyFormulaId, useSettingsStore } from 
  * formula by order), or removes the setting when none is left.
  *
  * Never throws: it runs after the formula change already succeeded (also inside undo and redo),
- * so a failure here must not make that step look failed. It logs and toasts instead.
+ * so a failure here must not make that step look failed. It only logs instead.
  */
 export const syncActiveFormula = async () => {
   const state = useSettingsStore.getState();
@@ -21,6 +20,5 @@ export const syncActiveFormula = async () => {
     setActiveCopyFormulaId(nextId);
   } catch (error) {
     console.error("Couldn't save the active copy format", error);
-    toast.error("Couldn't save the active copy format. Try again.");
   }
 };

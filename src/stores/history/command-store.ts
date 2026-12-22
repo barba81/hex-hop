@@ -1,4 +1,3 @@
-import { toast } from "sonner";
 import { create } from "zustand";
 import type { SerialQueue } from "@/lib/serial-queue";
 
@@ -14,9 +13,9 @@ export type CommandStore = {
   redoStack: Command[];
   /** Adds a step and clears the redo list. Call it from inside a queued action, after the backend call succeeded. */
   push: (command: Command) => void;
-  /** Queues an undo of the newest step. Resolves once it ran (or failed and showed a toast). */
+  /** Queues an undo of the newest step. Resolves once it ran (or failed and logged the error). */
   undo: () => Promise<void>;
-  /** Queues a redo of the newest undone step. Resolves once it ran (or failed and showed a toast). */
+  /** Queues a redo of the newest undone step. Resolves once it ran (or failed and logged the error). */
   redo: () => Promise<void>;
   clear: () => void;
 };
@@ -50,7 +49,6 @@ export const createCommandStore = ({ maxHistory, queue }: CommandStoreOptions) =
           await command.undo();
         } catch (error) {
           console.error(`Undo failed: ${command.label}`, error);
-          toast.error("Couldn't undo. Try again.");
           return;
         }
 
@@ -69,7 +67,6 @@ export const createCommandStore = ({ maxHistory, queue }: CommandStoreOptions) =
           await command.redo();
         } catch (error) {
           console.error(`Redo failed: ${command.label}`, error);
-          toast.error("Couldn't redo. Try again.");
           return;
         }
 
