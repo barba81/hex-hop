@@ -1,7 +1,8 @@
 import { startupApi } from "@/api/startup-api";
 import { moveWindow, Position } from "@tauri-apps/plugin-positioner";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
-import { setAppInFocus, setViewMode } from "@/stores/app-status-store";
+import { setViewMode } from "@/stores/app-status-store";
+import { setWindowFocusAttribute } from "@/lib/window-focus";
 import { setAll, setLoadStatus } from "@/stores/blocks-store";
 import { setActiveCopyFormulaId, setFormulas } from "@/stores/settings-store";
 
@@ -39,9 +40,9 @@ export const initData = async () => {
 const initAppEvent = async () => {
   const appWindow = getCurrentWebviewWindow();
   // Read the current focus first, so the window starts in the right state before any event.
-  setAppInFocus(await appWindow.isFocused());
-  await appWindow.listen("tauri://focus", () => setAppInFocus(true));
-  await appWindow.listen("tauri://blur", () => setAppInFocus(false));
+  setWindowFocusAttribute(await appWindow.isFocused());
+  await appWindow.listen("tauri://focus", () => setWindowFocusAttribute(true));
+  await appWindow.listen("tauri://blur", () => setWindowFocusAttribute(false));
 
   // Maximized = big view, normal size = quick view. Covers the header buttons and any OS maximize.
   const syncViewMode = async () => setViewMode((await appWindow.isMaximized()) ? "big" : "quick");

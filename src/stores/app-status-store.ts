@@ -4,25 +4,17 @@ import { create } from "zustand";
 export type ViewMode = "quick" | "big";
 
 type AppStatusState = {
-  appInFocus: boolean;
   viewMode: ViewMode;
   /** True while either screen's write queue has work waiting or running. */
   unSavedStatus: boolean;
 };
 
 export const useAppStatusStore = create<AppStatusState>()(() => ({
-  appInFocus: false,
   viewMode: "quick",
   unSavedStatus: false,
 }));
 
 /* ------------------------------ actions ------------------------------ */
-
-/** Also mirrors focus onto <html data-app-focus>, which drives the app-blur: Tailwind variant. */
-export const setAppInFocus = (appInFocus: boolean) => {
-  document.documentElement.dataset.appFocus = String(appInFocus);
-  useAppStatusStore.setState({ appInFocus });
-};
 
 export const setViewMode = (viewMode: ViewMode) => useAppStatusStore.setState({ viewMode });
 
