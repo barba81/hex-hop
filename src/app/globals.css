@@ -161,12 +161,14 @@
     @apply border-border outline-ring/50;
   }
 
+  /* Transparent so the window keeps its rounded corners: the app's root div in app.tsx draws
+     the background, and the Tauri window (transparent + vibrancy) shows through around it. */
   body {
-    @apply bg-background text-foreground;
+    @apply bg-transparent text-foreground;
   }
 
   html {
-    @apply font-sans;
+    @apply font-sans bg-transparent;
   }
 
   button:not(:disabled),
