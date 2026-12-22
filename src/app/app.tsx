@@ -1,11 +1,10 @@
-import "@/app/globals.css";
 import { platform as getPlatform } from "@tauri-apps/plugin-os";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "cn";
-import HeaderBar from "@/app/header-bar";
+import HeaderBar from "@/app/big-view/header-bar";
 import BigView from "@/app/big-view/big-view";
 import { useViewMode } from "@/stores/app-status-store";
-import QuickView from "@/app/quick-view";
+import QuickView from "@/app/quick-view/quick-view";
 
 const platform = getPlatform();
 

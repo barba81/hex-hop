@@ -1,8 +1,8 @@
-import SettingsNavigator from "@/features/settings/components/settings-navigator";
-import { SettingsColorBlock } from "@/features/settings/components/settings-color-block";
-import { SettingsDanger } from "@/features/settings/components/settings-danger";
-import { SettingsGradientBlock } from "@/features/settings/components/settings-gradient-block";
-import { SettingsPaletteBlock } from "@/features/settings/components/settings-palette-block";
+import SettingsNavigator from "@/features/_deprecated/settings/components/settings-navigator";
+import { SettingsColorBlock } from "@/features/_deprecated/settings/components/settings-color-block";
+import { SettingsDanger } from "@/features/_deprecated/settings/components/settings-danger";
+import { SettingsGradientBlock } from "@/features/_deprecated/settings/components/settings-gradient-block";
+import { SettingsPaletteBlock } from "@/features/_deprecated/settings/components/settings-palette-block";
 import { gradientsEnabled } from "@/config/constants";
 import { useSettingsTab } from "@/stores/view-store";
 

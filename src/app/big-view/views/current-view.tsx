@@ -1,4 +1,4 @@
-import QuickView from "@/app/quick-view";
+import QuickView from "@/app/quick-view/quick-view";
 import GradientGeneratorPage from "@/app/big-view/views/gradient-generator-page";
 import ImportExportPage from "@/app/big-view/views/import-export-page";
 import PaletteGenerator from "@/app/big-view/views/palette-generator-page";
