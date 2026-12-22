@@ -31,7 +31,6 @@ import MacHeaderButton from "@/components/window-controls/mac-header-button";
 import WindowsHeaderButton from "@/components/window-controls/windows-header-button";
 import GradientIcon from "@/components/icons/gradient-icon";
 import { BlenderIcon, CSSIcon, TailwindIcon } from "@/components/icons/custom-icon";
-import { DragDots } from "@/components/drag-and-drop/drag-dots";
 
 /**
  * Dev-only gallery of the shared components, instead of Storybook. Open it with Cmd/Ctrl+Shift+K
@@ -191,9 +190,6 @@ const ComponentsGallery = () => (
         <TailwindIcon />
         <CSSIcon />
         <BlenderIcon />
-        <div className="h-6">
-          <DragDots />
-        </div>
       </Row>
     </Section>
 

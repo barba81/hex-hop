@@ -2,16 +2,13 @@ import type { PaletteEntity } from "@/types/block";
 import { togglePalette, useIsPaletteOpen } from "@/features/_deprecated/block-list/stores/block-list-ui-store";
 import { deleteBlocks } from "@/features/_deprecated/block-list/actions/delete-blocks";
 import { startEdit } from "@/features/_deprecated/block-list/actions/edit-color";
-import { useBlockDropDisabled, useLineDropDisabled } from "@/features/_deprecated/block-list/hooks/use-drop-disabled";
 import { useBlock, useChildBlockIds } from "@/stores/blocks-store";
 import { ChevronDown, Pen, Trash2 } from "lucide-react";
 import { gradientToCssString } from "@/lib/gradient-to-css-string";
-import React from "react";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from "@/components/ui/context-menu";
 import { Button } from "@/components/ui/button";
 import InnerBlock from "@/features/_deprecated/block-list/components/palette-block/inner-block";
-import DroppableLine from "@/components/drag-and-drop/drop-line";
-import { BaseDraggableOutlineBlock } from "@/components/drag-and-drop/base-outline-dnd-block";
+import { BlockOutline } from "@/features/_deprecated/block-list/components/block-outline";
 import { coloBackground } from "@/features/_deprecated/block-list/utils/color-format-changer";
 
 type PaletteBoxParams = {
@@ -79,25 +76,10 @@ const PaletteBlockBase = ({ colorBlocksId, paletteEntity, isOpen }: PaletteBlock
 }
 
 
-type PaletteDropDownCardParams = {
-  paletteEntity: PaletteEntity,
-  colorBlocksId: number[]
-};
-
-const PaletteDropDownCard = ({ paletteEntity, colorBlocksId }: PaletteDropDownCardParams) => {
-  const lineDropDisabled = useLineDropDisabled(paletteEntity.id);
-  return <div className="w-full dark:bg-neutral-900/70 rounded-b-md border-2 border-t-0 px-1">
-    <div className="flex flex-col  border-neutral-700 ">
-      <DroppableLine id={`drop:start:${paletteEntity.id}`} blockId={-1} key='drop:start' palette={paletteEntity.id} disabled={lineDropDisabled} />
-      {
-
-        colorBlocksId.map((blockId) => (
-          <React.Fragment key={blockId}>
-            <InnerBlock blockId={blockId} />
-            <DroppableLine id={`drop:${blockId}`} blockId={blockId} palette={paletteEntity.id} disabled={lineDropDisabled} />
-          </React.Fragment>
-        ))
-      }
+const PaletteDropDownCard = ({ colorBlocksId }: { colorBlocksId: number[] }) => {
+  return <div className="w-full dark:bg-neutral-900/70 rounded-b-md border-2 border-t-0 p-1">
+    <div className="flex flex-col gap-1 border-neutral-700 ">
+      {colorBlocksId.map((blockId) => <InnerBlock key={blockId} blockId={blockId} />)}
     </div>
   </div>
 }
@@ -106,14 +88,13 @@ const PaletteDropDownCard = ({ paletteEntity, colorBlocksId }: PaletteDropDownCa
 const PaletteBlock = ({ paletteEntity }: PaletteBoxParams) => {
   const colorBlocksId = useChildBlockIds(paletteEntity.id);
   const isOpen = useIsPaletteOpen(paletteEntity.id);
-  const dropDisabled = useBlockDropDisabled(paletteEntity);
 
   return <ContextMenu>
     <ContextMenuTrigger>
-      <BaseDraggableOutlineBlock block={paletteEntity} dropDisabled={dropDisabled}>
+      <BlockOutline>
         <PaletteBlockBase colorBlocksId={colorBlocksId} paletteEntity={paletteEntity} isOpen={isOpen} />
-      </BaseDraggableOutlineBlock>
-      {isOpen ? <PaletteDropDownCard colorBlocksId={colorBlocksId} paletteEntity={paletteEntity} /> : null
+      </BlockOutline>
+      {isOpen ? <PaletteDropDownCard colorBlocksId={colorBlocksId} /> : null
       }
 
     </ContextMenuTrigger>

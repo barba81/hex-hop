@@ -2,8 +2,7 @@ import type { GradientEntity } from "@/types/gradient";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from "@/components/ui/context-menu";
 import { Copy, Pen, Trash2 } from "lucide-react";
 import { gradientToCssString } from "@/lib/gradient-to-css-string";
-import { BaseDraggableOutlineBlock } from "@/components/drag-and-drop/base-outline-dnd-block";
-import { useBlockDropDisabled } from "@/features/_deprecated/block-list/hooks/use-drop-disabled";
+import { BlockOutline } from "@/features/_deprecated/block-list/components/block-outline";
 
 type GradientBoxParams = {
     gradientEntity: GradientEntity 
@@ -12,12 +11,11 @@ type GradientBoxParams = {
 export const GradientBlockSmall = ({ gradientEntity: gradientEntity }: GradientBoxParams) => {
 
     const gradientBackground = gradientToCssString(gradientEntity);
-    const dropDisabled = useBlockDropDisabled(gradientEntity);
 
     return (
         <ContextMenu>
             <ContextMenuTrigger>
-                <BaseDraggableOutlineBlock block={gradientEntity} dropDisabled={dropDisabled}>
+                <BlockOutline>
                     <div className="w-full flex justify-between overflow-hidden bg-background">
                         <div className="w-9 bg-checkerboard">
                             <div
@@ -36,7 +34,7 @@ export const GradientBlockSmall = ({ gradientEntity: gradientEntity }: GradientB
                             </div>
                         </div>
                     </div>
-                </BaseDraggableOutlineBlock>
+                </BlockOutline>
             </ContextMenuTrigger>
             <ContextMenuContent className="w-48">
                 <ContextMenuItem className="gap-2">

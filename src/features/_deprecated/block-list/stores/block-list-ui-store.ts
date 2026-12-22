@@ -3,7 +3,6 @@ import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 import { defaultInputColor } from "@/config/constants";
 import { getColorMode } from "@/features/_deprecated/block-list/utils/color-format-changer";
-import type { DraggableData } from "@/types/drag-and-drop";
 
 /** Screen state for the block list. Not saved, not undoable. */
 type BlockListUiState = {
@@ -14,8 +13,6 @@ type BlockListUiState = {
   editedBlockId: number | null;
   /** Keyed by palette `id`. */
   openPalettes: Record<string, true>;
-  /** The block being dragged, or `null`. */
-  sourceDnd: DraggableData | null;
 };
 
 const useBlockListUiStore = create<BlockListUiState>()(() => ({
@@ -25,7 +22,6 @@ const useBlockListUiStore = create<BlockListUiState>()(() => ({
   colorMode: "rgb",
   editedBlockId: null,
   openPalettes: {},
-  sourceDnd: null,
 }));
 
 /* ------------------------------ setters ------------------------------ */
@@ -48,8 +44,6 @@ export const togglePalette = (paletteId: string) =>
     return { openPalettes: wasOpen ? rest : { ...openPalettes, [paletteId]: true } };
   });
 
-export const setSourceDnd = (sourceDnd: DraggableData | null) => useBlockListUiStore.setState({ sourceDnd });
-
 /** For actions that need the current value outside React. */
 export const getEditedBlockId = () => useBlockListUiStore.getState().editedBlockId;
 
@@ -71,5 +65,3 @@ export const useIsEditing = (blockId: number) => useBlockListUiStore((state) => 
 
 export const useIsPaletteOpen = (paletteId: string) =>
   useBlockListUiStore((state) => paletteId in state.openPalettes);
-
-export const useSourceDnd = () => useBlockListUiStore((state) => state.sourceDnd);
