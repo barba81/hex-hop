@@ -15,7 +15,7 @@ export default [
     ignores: [
       'dist/**',
       'src-tauri/**',
-      'assets/**',
+      '_scratch/**',
       '.agents/**',
     ],
   },
