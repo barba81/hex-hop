@@ -7,7 +7,7 @@ import HeaderBar from "@/app/layouts/app-header/app-header-bar";
 import { useInitializeApp } from "@/app/hooks/use-init-action";
 import BigView from "@/app/layouts/big-view/big-view";
 import { useViewMode } from "@/stores/app-status-store";
-import CurrentView from "@/app/views/current-view";
+import ClipboardPage from "@/app/views/clipboard-page";
 
 const platform = getPlatform();
 
@@ -24,7 +24,7 @@ const viewMode = useViewMode();
           platform === "macos" && "rounded-2xl "
         )}>
           <HeaderBar />
-          {viewMode === "big" ? <BigView /> : <CurrentView />}
+          {viewMode === "big" ? <BigView /> : <ClipboardPage />}
         </div>
       </TooltipProvider>
     </ThemeProvider>

@@ -3,7 +3,6 @@ import MacHeaderButton from "@/app/layouts/app-header/mac-header-button";
 import WindowsHeaderButton from "@/app/layouts/app-header/windows-header-button";
 import { cn } from "cn";
 import { ThemeToggleButton } from "@/components/theme/theme-toggle";
-import DropDownHeader from "@/app/layouts/app-header/drop-down-header";
 
 const platform = getPlatform();
 
@@ -19,7 +18,6 @@ const HeaderBar = () => {
         platform !== "macos" && "flex-row-reverse"
       )} >
         <ThemeToggleButton />
-        <DropDownHeader />
       </div>
       {platform !== "macos" && <WindowsHeaderButton />}
     </div>
