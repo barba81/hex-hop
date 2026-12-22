@@ -23,14 +23,14 @@ const ClipboardLayout = ({ onRetry }: ClipboardLayoutProps) => {
 
   return (
     // TEST of the app-blur: variant: fades and desaturates the view while the window is out of focus.
-    <div className="h-full flex flex-col  overflow-auto transition-[opacity,filter] duration-200 app-blur:opacity-50 app-blur:grayscale">
-      <div className="w-full  flex gap-2  items-center justify-between bg-background p-1  ">
-        <RedoUndo/>
+    <div className="flex h-full flex-col overflow-auto transition-[opacity,filter] duration-200 app-blur:opacity-50 app-blur:grayscale">
+      <div className="flex w-full items-center justify-between gap-2 bg-background p-1">
+        <RedoUndo />
         <SearchBar />
         <ActionButton />
       </div>
       <ColorList />
-      <div className="flex  items-center justify-between p-1 gap-1 bg-background dark:background">
+      <div className="dark:background flex items-center justify-between gap-1 bg-background p-1">
         <EyeDropButton />
         <ColorBoxPicker />
         <ColorInput />

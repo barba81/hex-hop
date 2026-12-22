@@ -1,8 +1,5 @@
 const GradientEmptyPage = () => {
-
-  return (
-    <></>
-  );
+  return null;
 };
 
 export default GradientEmptyPage;

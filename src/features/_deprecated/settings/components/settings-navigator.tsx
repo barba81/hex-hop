@@ -20,7 +20,7 @@ const TabButton = ({ tab, danger = false, children }: TabButtonProps) => {
       type="button"
       aria-current={isActive ? "page" : undefined}
       onClick={() => setSettingsTab(tab)}
-      className={`flex p-1.5 rounded-md gap-1.5 text-sm items-center cursor-pointer ${
+      className={`flex cursor-pointer items-center gap-1.5 rounded-md p-1.5 text-sm ${
         danger ? "text-destructive hover:bg-destructive/20" : ""
       } ${isActive ? activeClass : ""}`}
     >
@@ -31,7 +31,7 @@ const TabButton = ({ tab, danger = false, children }: TabButtonProps) => {
 
 export const SettingsNavigator = () => {
   return (
-    <div className="flex w-full dark:bg-zinc-900 px-1 py-1 h-8 gap-2">
+    <div className="flex h-8 w-full gap-2 px-1 py-1 dark:bg-zinc-900">
       <TabButton tab="color-block">
         <TvMinimal size={15} />
         Color

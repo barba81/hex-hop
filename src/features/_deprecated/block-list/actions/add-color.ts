@@ -4,7 +4,10 @@ import { pushAddStep } from "@/features/_deprecated/block-list/actions/push-add-
 import { colorApi } from "@/features/_deprecated/block-list/api/color-api";
 import { runBlockListAction } from "@/features/_deprecated/block-list/stores/block-list-history";
 import { setInputColor } from "@/features/_deprecated/block-list/stores/block-list-ui-store";
-import { colorStringToColor, getColorMode } from "@/features/_deprecated/block-list/utils/color-format-changer";
+import {
+  colorStringToColor,
+  getColorMode,
+} from "@/features/_deprecated/block-list/utils/color-format-changer";
 import { getSmartColorName, toRgb } from "@/features/_deprecated/block-list/utils/create-color-name";
 import { insertBlock } from "@/stores/blocks-store";
 

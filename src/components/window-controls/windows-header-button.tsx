@@ -15,35 +15,34 @@ const WindowsHeaderButton = ({
   maximizeLabel = "Maximize",
   restoreLabel = "Restore",
 }: WindowsHeaderButtonProps) => {
-
   return (
     <div>
       <Button
-        variant='ghost'
-        size='icon-lg'
+        variant="ghost"
+        size="icon-lg"
         onClick={() => {
-          getCurrentWindow().minimize();
+          void getCurrentWindow().minimize();
         }}
       >
         <span className="sr-only">Minimize app</span>
         <Minus />
       </Button>
       <Button
-        variant='ghost'
-        size='icon-lg'
+        variant="ghost"
+        size="icon-lg"
         onClick={() => {
-          getCurrentWindow().toggleMaximize();
+          void getCurrentWindow().toggleMaximize();
         }}
       >
         <span className="sr-only">{isMaximized ? restoreLabel : maximizeLabel}</span>
         {isMaximized ? <Copy className="size-3.5 -scale-x-100" /> : <Square className="size-3.5" />}
       </Button>
       <Button
-        size='icon-lg'
-        variant='ghost'
+        size="icon-lg"
+        variant="ghost"
 
         onClick={() => {
-          getCurrentWindow().close();
+          void getCurrentWindow().close();
         }}
       >
         <span className="sr-only">Close app</span>

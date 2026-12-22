@@ -6,12 +6,12 @@ import ColorBoxPicker from "@/features/_deprecated/block-list/components/create-
 
 const FooterColorPicker = () => {
   return (
-    <div className="flex  items-center justify-between p-1 gap-1 bg-background dark:background">
+    <div className="dark:background flex items-center justify-between gap-1 bg-background p-1">
       <EyeDropButton />
       <ColorBoxPicker />
       <ColorInput />
-      <AddColorButton/>
-      <AiColorButton/>
+      <AddColorButton />
+      <AiColorButton />
     </div>
   );
 };

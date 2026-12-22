@@ -1,5 +1,8 @@
 import { paletteApi } from "@/features/_deprecated/block-list/api/palette-api";
-import { pushBlockListStep, runBlockListAction } from "@/features/_deprecated/block-list/stores/block-list-history";
+import {
+  pushBlockListStep,
+  runBlockListAction,
+} from "@/features/_deprecated/block-list/stores/block-list-history";
 import { updateBlock, useBlocksStore } from "@/stores/blocks-store";
 import type { PaletteEntity } from "@/types/block";
 

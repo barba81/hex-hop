@@ -5,31 +5,27 @@ import { useIsEditing } from "@/features/_deprecated/block-list/stores/block-lis
 import { useBlock } from "@/stores/blocks-store";
 
 type ColorBoxParams = {
-    blockId: number
+  blockId: number;
 };
 
 const InnerBlock = ({ blockId }: ColorBoxParams) => {
-    const block = useBlock(blockId);
-    const isEditing = useIsEditing(blockId);
+  const block = useBlock(blockId);
+  const isEditing = useIsEditing(blockId);
 
-    
-    switch (block?.kind) {
-        case "color":
-            return (
-                isEditing ? <ColorBlockEdit key={block.blockId} colorEntity={block} /> : <ColorBlockSmallBoxes colorEntity={block} />
-            );
+  switch (block?.kind) {
+    case "color":
+      return isEditing ? (
+        <ColorBlockEdit key={block.blockId} colorEntity={block} />
+      ) : (
+        <ColorBlockSmallBoxes colorEntity={block} />
+      );
 
-        case "gradient":
-            return (
-                <GradientBlockSmall 
-                    gradientEntity={block}
-                />
-            );
+    case "gradient":
+      return <GradientBlockSmall gradientEntity={block} />;
 
-        default:
-            return null;
-    }
-
+    default:
+      return null;
+  }
 };
 
 export default InnerBlock;

@@ -1,7 +1,3 @@
-
-
 export const SettingsDanger = () => {
-    return <>
-    Danger settings
-    </>
-}
+  return <>Danger settings</>;
+};

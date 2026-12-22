@@ -8,9 +8,8 @@ import ColorBlockSmallBoxes from "@/features/_deprecated/block-list/components/c
 import GradientBlockSmall from "@/features/_deprecated/block-list/components/gradient-block/gradient-block-small";
 import PaletteBlock from "@/features/_deprecated/block-list/components/palette-block/palette-block";
 
-
 type ColorBoxParams = {
-  blockId: number
+  blockId: number;
 };
 
 const Block = ({ blockId }: ColorBoxParams) => {
@@ -19,38 +18,38 @@ const Block = ({ blockId }: ColorBoxParams) => {
 
   switch (block?.kind) {
     case "color":
-      return (
-        isEditing ? <ColorBlockEdit colorEntity={block} /> : <ColorBlockSmallBoxes colorEntity={block} />
+      return isEditing ? (
+        <ColorBlockEdit colorEntity={block} />
+      ) : (
+        <ColorBlockSmallBoxes colorEntity={block} />
       );
 
     case "palette":
-      return (
-        isEditing ? <PaletteBlockEdit paletteEntity={block} /> : <PaletteBlock paletteEntity={block} />
-      );
+      return isEditing ? <PaletteBlockEdit paletteEntity={block} /> : <PaletteBlock paletteEntity={block} />;
 
     case "gradient":
-      return (
-        isEditing ? <GradientBlockEdit gradientEntity={block} /> : <GradientBlockSmall gradientEntity={block} />
+      return isEditing ? (
+        <GradientBlockEdit gradientEntity={block} />
+      ) : (
+        <GradientBlockSmall gradientEntity={block} />
       );
 
     default:
       return null;
   }
-
 };
-
 
 const ColorList = () => {
   const colorBlocks = useRootBlockIds();
 
+  if (colorBlocks.length === 0) return <EmptyClipboardPage />;
+
   return (
-    <>
-      {colorBlocks.length === 0 ? <EmptyClipboardPage /> :
-        <div className="flex-1 overflow-y-scroll flex flex-col gap-1 p-1">
-          {colorBlocks.map((blockId) => <Block key={blockId} blockId={blockId} />)}
-        </div>
-      }
-    </>
+    <div className="flex flex-1 flex-col gap-1 overflow-y-scroll p-1">
+      {colorBlocks.map((blockId) => (
+        <Block key={blockId} blockId={blockId} />
+      ))}
+    </div>
   );
 };
 

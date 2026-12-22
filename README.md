@@ -2,7 +2,6 @@
 
 **Clipboard for colors.**
 
-
 ## Project layout
 
 - `src/` – the React app (frontend)

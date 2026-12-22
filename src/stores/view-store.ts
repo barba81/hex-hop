@@ -1,7 +1,15 @@
 import { create } from "zustand";
 
 /** Every screen of the app, shown by app/router.tsx. Plain state, no router library: the app decides what "back" means. */
-export type View = "quick" | "clipboard" | "gradient" | "palette" | "quick-palette" | "import-export" | "settings" | "components";
+export type View =
+  | "quick"
+  | "clipboard"
+  | "gradient"
+  | "palette"
+  | "quick-palette"
+  | "import-export"
+  | "settings"
+  | "components";
 
 export type SettingsTab = "color-block" | "gradient-block" | "palette-block" | "danger-settings";
 

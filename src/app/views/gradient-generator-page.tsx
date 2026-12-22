@@ -1,10 +1,5 @@
-
 const GradientGeneratorPage = () => {
-
-  return (
-    <>
-    </>
-  );
+  return null;
 };
 
 export default GradientGeneratorPage;

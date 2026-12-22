@@ -16,12 +16,24 @@ export const SettingsRedoUndo = () => {
   useUndoRedoShortcuts({ undo: undoSettings, redo: redoSettings, enabled: true });
 
   return (
-    <div className="flex gap-1 items-center justify-center">
-      <Button size="icon-xs" variant="outline" disabled={!canUndo} onClick={() => undoSettings()} aria-label="Undo">
+    <div className="flex items-center justify-center gap-1">
+      <Button
+        size="icon-xs"
+        variant="outline"
+        disabled={!canUndo}
+        onClick={() => void undoSettings()}
+        aria-label="Undo"
+      >
         <Undo />
       </Button>
 
-      <Button size="icon-xs" variant="outline" disabled={!canRedo} onClick={() => redoSettings()} aria-label="Redo">
+      <Button
+        size="icon-xs"
+        variant="outline"
+        disabled={!canRedo}
+        onClick={() => void redoSettings()}
+        aria-label="Redo"
+      >
         <Redo />
       </Button>
     </div>

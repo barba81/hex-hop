@@ -24,7 +24,7 @@ export const watchViewMode = async () => {
   const appWindow = getCurrentWindow();
   const syncViewMode = async () => setViewMode((await appWindow.isMaximized()) ? "big" : "quick");
   await syncViewMode();
-  await appWindow.onResized(syncViewMode);
+  await appWindow.onResized(() => void syncViewMode());
 };
 
 const busyQueues = new Set<string>();

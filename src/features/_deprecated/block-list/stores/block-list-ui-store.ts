@@ -61,7 +61,8 @@ export const useColorInputState = () =>
 
 export const useEditedBlockId = () => useBlockListUiStore((state) => state.editedBlockId);
 
-export const useIsEditing = (blockId: number) => useBlockListUiStore((state) => state.editedBlockId === blockId);
+export const useIsEditing = (blockId: number) =>
+  useBlockListUiStore((state) => state.editedBlockId === blockId);
 
 export const useIsPaletteOpen = (paletteId: string) =>
   useBlockListUiStore((state) => paletteId in state.openPalettes);

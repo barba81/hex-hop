@@ -1,24 +1,21 @@
-import { ColorEntity } from "@/types/color";
-import { GradientEntity } from "@/types/gradient";
+import type { ColorEntity } from "@/types/color";
+import type { GradientEntity } from "@/types/gradient";
 
-
-export type BlockEntity = (PaletteEntity | ColorEntity | GradientEntity);
-
+export type BlockEntity = PaletteEntity | ColorEntity | GradientEntity;
 
 export type PaletteEntitySummary = {
-    kind: "palette",
-    id: string;
-    blockId:number;
-    blockOrder: number;
-    name: string;
-}
+  kind: "palette";
+  id: string;
+  blockId: number;
+  blockOrder: number;
+  name: string;
+};
 
-export type PaletteEntity =  {
-    blocks: (ColorEntity | GradientEntity)[] | null;
+export type PaletteEntity = {
+  blocks: (ColorEntity | GradientEntity)[] | null;
 } & PaletteEntitySummary;
 
-export const  toPaletteSummary = (entity: PaletteEntity): PaletteEntitySummary => {
+export const toPaletteSummary = (entity: PaletteEntity): PaletteEntitySummary => {
   const { blocks, ...summary } = entity;
   return summary;
-}
-
+};

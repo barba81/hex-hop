@@ -1,5 +1,5 @@
 const GradientList = () => {
-    return <></>
+  return null;
 };
 
 export default GradientList;

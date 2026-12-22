@@ -11,8 +11,7 @@ declare global {
 }
 
 const EyeDropButton = () => {
-    const { addNewColorToClipboard } = useAddColorToClipboard();
-  
+  const { addNewColorToClipboard } = useAddColorToClipboard();
 
   const handleOnClick = async () => {
     if (!window.EyeDropper) {
@@ -21,16 +20,15 @@ const EyeDropButton = () => {
     const eyeDropper = new window.EyeDropper();
     try {
       const result = await eyeDropper.open();
-      addNewColorToClipboard(result.sRGBHex);
+      await addNewColorToClipboard(result.sRGBHex);
     } catch (e) {
       console.error(e);
     }
   };
 
-
   return (
-    <Button size='icon-sm' variant='outline' onClick={() => handleOnClick()} >
-      <Pipette  />
+    <Button size="icon-sm" variant="outline" onClick={() => void handleOnClick()}>
+      <Pipette />
     </Button>
   );
 };

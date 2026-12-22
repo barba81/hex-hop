@@ -1,3 +1,3 @@
 export const SettingsGradientBlock = () => {
-    return <></>
-}
+  return null;
+};

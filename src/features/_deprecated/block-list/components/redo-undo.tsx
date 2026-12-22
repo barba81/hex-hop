@@ -1,6 +1,11 @@
 import { Redo, Undo } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { redoBlockList, undoBlockList, useCanRedo, useCanUndo } from "@/features/_deprecated/block-list/stores/block-list-history";
+import {
+  redoBlockList,
+  undoBlockList,
+  useCanRedo,
+  useCanUndo,
+} from "@/features/_deprecated/block-list/stores/block-list-history";
 import { useEditedBlockId } from "@/features/_deprecated/block-list/stores/block-list-ui-store";
 import { useUndoRedoShortcuts } from "@/hooks/use-undo-redo-shortcuts";
 
@@ -12,12 +17,24 @@ export const RedoUndo = () => {
   useUndoRedoShortcuts({ undo: undoBlockList, redo: redoBlockList, enabled: editedBlockId === null });
 
   return (
-    <div className="flex gap-1 items-center justify-center">
-      <Button  size="icon"  variant="outline" disabled={!canUndo} onClick={() => undoBlockList()} aria-label="Undo">
+    <div className="flex items-center justify-center gap-1">
+      <Button
+        size="icon"
+        variant="outline"
+        disabled={!canUndo}
+        onClick={() => void undoBlockList()}
+        aria-label="Undo"
+      >
         <Undo />
       </Button>
 
-      <Button size="icon" variant="outline" disabled={!canRedo} onClick={() => redoBlockList()} aria-label="Redo">
+      <Button
+        size="icon"
+        variant="outline"
+        disabled={!canRedo}
+        onClick={() => void redoBlockList()}
+        aria-label="Redo"
+      >
         <Redo />
       </Button>
     </div>

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-restricted-imports -- shows deprecated code on purpose until it is replaced */
 import SettingsNavigator from "@/features/_deprecated/settings/components/settings-navigator";
 import { SettingsColorBlock } from "@/features/_deprecated/settings/components/settings-color-block";
 import { SettingsDanger } from "@/features/_deprecated/settings/components/settings-danger";
@@ -24,9 +25,9 @@ const SettingsTabContent = () => {
 
 export const SettingsPage = () => {
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex h-full flex-col">
       <SettingsNavigator />
-      <div className="flex-1 h-full ">
+      <div className="h-full flex-1">
         <SettingsTabContent />
       </div>
     </div>

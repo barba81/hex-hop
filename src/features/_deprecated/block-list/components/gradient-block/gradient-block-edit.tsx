@@ -8,41 +8,44 @@ import { toGradientSummary } from "@/types/gradient";
 import type { GradientEntity, GradientEntitySummary } from "@/types/gradient";
 
 type GradientBlockEditParams = {
-    gradientEntity: GradientEntity
+  gradientEntity: GradientEntity;
 };
 
 const GradientBlockEdit = ({ gradientEntity }: GradientBlockEditParams) => {
-    const [gradientUpdate, setColorUpdateEntity] = useState<GradientEntitySummary>(() => (toGradientSummary(gradientEntity)));
-    const handleEdit = async () => {
-        setEditBlock(null);
-    };
+  const [gradientUpdate, setColorUpdateEntity] = useState<GradientEntitySummary>(() =>
+    toGradientSummary(gradientEntity),
+  );
+  const handleEdit = async () => {
+    setEditBlock(null);
+  };
 
-    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
-        setColorUpdateEntity((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setColorUpdateEntity((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
-    return (
-        <div className=' h-10 p-1 outline-1 gap-1 flex items-center justify-end bg-background rounded-md'>
-            <Input
-                type="text"
-                onChange={(e) => handleChange(e)}
-                name="name"
-                value={gradientUpdate.name}
-                placeholder="Gradient name"
-                className={`text-xs transition-colors `}
-            />
+  return (
+    <div className="flex h-10 items-center justify-end gap-1 rounded-md bg-background p-1 outline-1">
+      <Input
+        type="text"
+        onChange={(e) => handleChange(e)}
+        name="name"
+        value={gradientUpdate.name}
+        placeholder="Gradient name"
+        className={`text-xs transition-colors`}
+      />
 
-            <Button onClick={() => handleEdit()} size='icon-sm' >
-                <Check />
-            </Button>
-            <Button onClick={() => setEditBlock(null)} size='icon-sm' variant='destructive'>
-                <X />
-            </Button>
-        </div>);
-}
+      <Button onClick={() => void handleEdit()} size="icon-sm">
+        <Check />
+      </Button>
+      <Button onClick={() => setEditBlock(null)} size="icon-sm" variant="destructive">
+        <X />
+      </Button>
+    </div>
+  );
+};
 
 export default GradientBlockEdit;

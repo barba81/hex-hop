@@ -1,9 +1,5 @@
 import { HexAlphaColorPicker } from "react-colorful";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { formatHex8 } from "culori";
 import { useAddColorToClipboard } from "@/features/_deprecated/block-list/hooks/use-add-color-to-clipboard";
 
@@ -18,21 +14,17 @@ const ColorBoxPicker = () => {
   return (
     <Popover>
       <PopoverTrigger>
-        <div className="overflow-hidden bg-checkerboard w-8 h-8 rounded-md" >
+        <div className="bg-checkerboard h-8 w-8 overflow-hidden rounded-md">
           <div
-            className=" transition-opacity w-full h-full "
+            className="h-full w-full transition-opacity"
             style={{
               backgroundColor: currentColor,
             }}
           />
         </div>
-
       </PopoverTrigger>
       <PopoverContent className="w-auto p-3">
-        <HexAlphaColorPicker
-          color={currentColor}
-          onChange={handleOnChange}
-        />
+        <HexAlphaColorPicker color={currentColor} onChange={handleOnChange} />
       </PopoverContent>
     </Popover>
   );

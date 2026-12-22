@@ -23,7 +23,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ThemeToggleButton, ThemeToggleButton2 } from "@/components/theme/theme-toggle";
@@ -43,15 +50,17 @@ const iconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="flex flex-col gap-2 border-b border-border pb-4">
-    <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h2>
+    <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{title}</h2>
     {children}
   </section>
 );
 
-const Row = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-2">{children}</div>;
+const Row = ({ children }: { children: ReactNode }) => (
+  <div className="flex flex-wrap items-center gap-2">{children}</div>
+);
 
 const ComponentsGallery = () => (
-  <div className="flex-1 overflow-auto p-3 flex flex-col gap-4 bg-background">
+  <div className="flex flex-1 flex-col gap-4 overflow-auto bg-background p-3">
     <h1 className="text-sm font-semibold">Components</h1>
 
     <Section title="Button: variants">

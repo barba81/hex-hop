@@ -20,7 +20,7 @@ export const setTheme = (theme: Theme) => {
 
 export const toggleTheme = () => {
   setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
-}
+};
 
 export const applySavedTheme = () => {
   document.documentElement.classList.toggle("dark", getSavedTheme() === "dark");

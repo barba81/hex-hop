@@ -1,5 +1,8 @@
 import { colorApi } from "@/features/_deprecated/block-list/api/color-api";
-import { pushBlockListStep, runBlockListAction } from "@/features/_deprecated/block-list/stores/block-list-history";
+import {
+  pushBlockListStep,
+  runBlockListAction,
+} from "@/features/_deprecated/block-list/stores/block-list-history";
 import { setEditBlock } from "@/features/_deprecated/block-list/stores/block-list-ui-store";
 import { updateBlock, useBlocksStore } from "@/stores/blocks-store";
 import type { ColorEntity } from "@/types/color";

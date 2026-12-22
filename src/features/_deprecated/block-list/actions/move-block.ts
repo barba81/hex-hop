@@ -1,6 +1,9 @@
 import { rootBlockId } from "@/config/constants";
 import { blockApi } from "@/features/_deprecated/block-list/api/block-api";
-import { pushBlockListStep, runBlockListAction } from "@/features/_deprecated/block-list/stores/block-list-history";
+import {
+  pushBlockListStep,
+  runBlockListAction,
+} from "@/features/_deprecated/block-list/stores/block-list-history";
 import { listOrders, placementIndex } from "@/features/_deprecated/block-list/utils/block-order";
 import type { Placement } from "@/features/_deprecated/block-list/utils/block-order";
 import { moveBlock, useBlocksStore } from "@/stores/blocks-store";
@@ -35,9 +38,7 @@ const applyMove = async (blockId: number, to: Position): Promise<Position | null
   toList.splice(toIndex, 0, blockId);
 
   await blockApi.applyBlockChanges({
-    moves: sameList
-      ? []
-      : [{ blockId, parentPaletteId: to.parentKey === rootBlockId ? null : to.parentKey }],
+    moves: sameList ? [] : [{ blockId, parentPaletteId: to.parentKey === rootBlockId ? null : to.parentKey }],
     orders: sameList ? listOrders(toList) : [...listOrders(fromList), ...listOrders(toList)],
   });
 

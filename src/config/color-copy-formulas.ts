@@ -2,20 +2,19 @@ import type { Color } from "culori";
 // import CSSIcon from "@/assets/icons/Official_CSS_Logo.svg?react";
 
 export interface ColorCopyFormula {
-    id: string;
-    formulaName: string;
-    formulaOrder: number,
-    formula: string,
-    enabled: boolean,
-    iconId: number|null
+  id: string;
+  formulaName: string;
+  formulaOrder: number;
+  formula: string;
+  enabled: boolean;
+  iconId: number | null;
 }
 
 export const defaultColorCopyList: ColorCopyFormula[] = [
-    { id: '1', enabled: true, formulaName: "CSS", iconId: 1,  formulaOrder: 0, formula: "rgb(r, g, b)" },
-    { id: '2', enabled: true, formulaName: "HEX", iconId:  null, formulaOrder: 1, formula: "#RRGGBB" },
-    { id: '3', enabled: true, formulaName: "Tailwind", iconId: null, formulaOrder: 2, formula: "#RRGGBB" },
+  { id: "1", enabled: true, formulaName: "CSS", iconId: 1, formulaOrder: 0, formula: "rgb(r, g, b)" },
+  { id: "2", enabled: true, formulaName: "HEX", iconId: null, formulaOrder: 1, formula: "#RRGGBB" },
+  { id: "3", enabled: true, formulaName: "Tailwind", iconId: null, formulaOrder: 2, formula: "#RRGGBB" },
 ];
-
 
 type Channel = {
   channelName: string;
@@ -29,48 +28,47 @@ export type ColorFormat = {
   channels: Channel[];
 };
 
-
 export const defaultFormulas = [
   {
-    "formatName": "srgb",
-    "channels": [
+    formatName: "srgb",
+    channels: [
       {
-        "channelName": "Red",
-        "formulaName": "[srgb.r]",
-        "formula": "color.r"
+        channelName: "Red",
+        formulaName: "[srgb.r]",
+        formula: "color.r",
       },
       {
-        "channelName": "Green",
-        "formulaName": "[srgb.g]",
-        "formula": "color.g"
+        channelName: "Green",
+        formulaName: "[srgb.g]",
+        formula: "color.g",
       },
       {
-        "channelName": "Blue",
-        "formulaName": "[srgb.b]",
-        "formula": "color.b"
-      }
+        channelName: "Blue",
+        formulaName: "[srgb.b]",
+        formula: "color.b",
+      },
     ],
-    "create": "culori.converter('srgb')"
+    create: "culori.converter('srgb')",
   },
   {
-    "formatName": "oklab",
-    "channels": [
+    formatName: "oklab",
+    channels: [
       {
-        "channelName": "Lightness",
-        "formulaName": "[oklab.l]",
-        "formula": "color.l"
+        channelName: "Lightness",
+        formulaName: "[oklab.l]",
+        formula: "color.l",
       },
       {
-        "channelName": "A",
-        "formulaName": "[oklab.a]",
-        "formula": "color.a"
+        channelName: "A",
+        formulaName: "[oklab.a]",
+        formula: "color.a",
       },
       {
-        "channelName": "B",
-        "formulaName": "[oklab.b]",
-        "formula": "color.b"
-      }
+        channelName: "B",
+        formulaName: "[oklab.b]",
+        formula: "color.b",
+      },
     ],
-    "create": "culori.converter('oklab')"
-  }
-]
+    create: "culori.converter('oklab')",
+  },
+];

@@ -25,8 +25,11 @@ export const runSettingsAction = (label: string, task: () => Promise<void>) =>
 
 /* ------------------------------ history ------------------------------ */
 
-export const { push: pushSettingsStep, undo: undoSettings, redo: redoSettings } =
-  useSettingsHistory.getState();
+export const {
+  push: pushSettingsStep,
+  undo: undoSettings,
+  redo: redoSettings,
+} = useSettingsHistory.getState();
 
 export const useCanUndoSettings = () => useSettingsHistory((state) => state.undoStack.length > 0);
 

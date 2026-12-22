@@ -26,8 +26,11 @@ export const runBlockListAction = (label: string, task: () => Promise<void>) =>
 
 /* ------------------------------ history ------------------------------ */
 
-export const { push: pushBlockListStep, undo: undoBlockList, redo: redoBlockList } =
-  useBlockListHistory.getState();
+export const {
+  push: pushBlockListStep,
+  undo: undoBlockList,
+  redo: redoBlockList,
+} = useBlockListHistory.getState();
 
 export const useCanUndo = () => useBlockListHistory((state) => state.undoStack.length > 0);
 

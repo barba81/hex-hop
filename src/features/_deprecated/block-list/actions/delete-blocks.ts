@@ -1,6 +1,9 @@
 import { closeEditor } from "@/features/_deprecated/block-list/actions/edit-color";
 import { blockApi } from "@/features/_deprecated/block-list/api/block-api";
-import { pushBlockListStep, runBlockListAction } from "@/features/_deprecated/block-list/stores/block-list-history";
+import {
+  pushBlockListStep,
+  runBlockListAction,
+} from "@/features/_deprecated/block-list/stores/block-list-history";
 import { getEditedBlockId } from "@/features/_deprecated/block-list/stores/block-list-ui-store";
 import { restoredListOrders } from "@/features/_deprecated/block-list/utils/block-order";
 import { removeBlocks, restoreBlocks, useBlocksStore } from "@/stores/blocks-store";

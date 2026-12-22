@@ -1,16 +1,16 @@
-import { ColorData, ColorEntity } from "@/types/color";
+import type { ColorData, ColorEntity } from "@/types/color";
 import type { Color } from "culori";
 import { formatCss, formatHex, formatHex8, parse, rgb } from "culori";
 
 export const randomColor = () => {
   const randomHex = formatHex({
-    mode: 'rgb',
+    mode: "rgb",
     r: Math.random(),
     g: Math.random(),
-    b: Math.random()
+    b: Math.random(),
   });
   return colorStringToColor(randomHex);
-}
+};
 
 export function colorStringToColor(stringColor: string) {
   const color = parse(stringColor);
@@ -20,7 +20,7 @@ export function colorStringToColor(stringColor: string) {
   return color;
 }
 
-export function coloBackground(color: ColorData ) {
+export function coloBackground(color: ColorData) {
   return formatCss({ ...color, alpha: color.alpha ?? undefined, mode: "rgb" });
 }
 
@@ -60,13 +60,13 @@ export function colorEntityToColor(colorEntity: ColorData) {
 
 // from string gets color mode or return null if it cannot be color
 export const getColorMode = (stringColor: string) => {
-    const cleanColorName = stringColor.split(' ').join('').trim().toLowerCase(); 
-    
-    const color = parse(cleanColorName);
-    return color ? color.mode : null;
-}
+  const cleanColorName = stringColor.split(" ").join("").trim().toLowerCase();
+
+  const color = parse(cleanColorName);
+  return color ? color.mode : null;
+};
 
 export const validateColor = (stringColor: string) => {
   const color = parse(stringColor);
   return color != null;
-}
+};

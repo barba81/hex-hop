@@ -1,3 +1,3 @@
 export const SettingsPaletteBlock = () => {
-    return <></>
-}
+  return null;
+};
