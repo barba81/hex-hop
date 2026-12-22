@@ -1,6 +1,5 @@
 import "@/app/globals.css";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { Outlet } from "react-router";
 import { platform as getPlatform } from "@tauri-apps/plugin-os";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "cn";
@@ -8,6 +7,7 @@ import HeaderBar from "@/app/layouts/app-header/app-header-bar";
 import { useInitializeApp } from "@/app/hooks/use-init-action";
 import BigView from "@/app/layouts/big-view/big-view";
 import { useViewMode } from "@/stores/app-status-store";
+import CurrentView from "@/app/views/current-view";
 
 const platform = getPlatform();
 
@@ -24,7 +24,7 @@ const viewMode = useViewMode();
           platform === "macos" && "rounded-2xl "
         )}>
           <HeaderBar />
-          {viewMode === "big" ? <BigView /> : <Outlet />}
+          {viewMode === "big" ? <BigView /> : <CurrentView />}
         </div>
       </TooltipProvider>
     </ThemeProvider>

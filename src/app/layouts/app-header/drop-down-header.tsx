@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,7 +14,7 @@ import {
   Settings,
 } from "lucide-react";
 
-import { useLocation, useNavigate } from "react-router";
+import { setView, useView, type View } from "@/stores/view-store";
 
 import GradientIcon from "@/components/icons/gradient-icon";
 import { Button } from "@/components/ui/button";
@@ -21,8 +22,8 @@ import { gradientsEnabled } from "@/config/constants";
 
 const size = 15;
 
-const ICON_MAP = {
-  "/": {
+const ICON_MAP: Partial<Record<View, { icon: ReactNode; label: string; shortLabel: string }>> = {
+  clipboard: {
     icon: (
       <Clipboard
         size={size}
@@ -34,7 +35,7 @@ const ICON_MAP = {
     shortLabel: "Clipboard",
   },
 
-  "/gradient": {
+  gradient: {
     icon: (
       <GradientIcon
         size={size}
@@ -46,7 +47,7 @@ const ICON_MAP = {
     shortLabel: "Gradient",
   },
 
-  "/palette": {
+  palette: {
     icon: (
       <Palette
         size={size}
@@ -58,7 +59,7 @@ const ICON_MAP = {
     shortLabel: "Palette",
   },
 
-  "/settings": {
+  settings: {
     icon: (
       <Settings
         size={size}
@@ -69,7 +70,7 @@ const ICON_MAP = {
     label: "Settings",
     shortLabel: "Settings",
   },
-  "/import-export": {
+  "import-export": {
     icon: (
       <Import
         size={size}
@@ -83,19 +84,7 @@ const ICON_MAP = {
 };
 
 const DropDownHeader = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const getActivePath = () => {
-    if (location.pathname.startsWith("/settings")) {
-      return "/settings";
-    }
-
-    return location.pathname;
-  };
-
-  const activePath = getActivePath();
-  const activePage = ICON_MAP[activePath as keyof typeof ICON_MAP];
+  const activePage = ICON_MAP[useView()];
 
   return (
     <DropdownMenu>
@@ -108,13 +97,13 @@ const DropDownHeader = () => {
 
       <DropdownMenuContent className="w-auto">
         <DropdownMenuGroup>
-          {Object.entries(ICON_MAP)
+          {(Object.entries(ICON_MAP) as [View, NonNullable<(typeof ICON_MAP)[View]>][])
             // The gradient screen is hidden in the MVP (spec 0001, AC-16).
-            .filter(([path]) => gradientsEnabled || path !== "/gradient")
-            .map(([path, { icon, label }]) => (
+            .filter(([view]) => gradientsEnabled || view !== "gradient")
+            .map(([view, { icon, label }]) => (
             <DropdownMenuItem
-              key={path}
-              onClick={() => navigate(path)}
+              key={view}
+              onClick={() => setView(view)}
             >
               {icon}
               <span className="text-xs font-medium">
