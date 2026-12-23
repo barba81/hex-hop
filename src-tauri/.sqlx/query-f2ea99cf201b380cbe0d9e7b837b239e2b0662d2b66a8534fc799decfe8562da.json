@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM block WHERE deleted = 1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "f2ea99cf201b380cbe0d9e7b837b239e2b0662d2b66a8534fc799decfe8562da"
+}

@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            SELECT \n                gs.id as \"id!\",\n                gs.gradient_order as \"gradient_order!\",\n                gs.layer_id as \"layer_id!\",\n                gs.r as \"r!\",\n                gs.g as \"g\",\n                gs.b as \"b\",\n                gs.alpha as \"alpha\",\n                gs.position as \"position\"\n            FROM gradient_stop gs\n            WHERE gs.deleted = 0\n            ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer"
+      },
+      {
+        "name": "gradient_order!",
+        "ordinal": 1,
+        "type_info": "Integer"
+      },
+      {
+        "name": "layer_id!",
+        "ordinal": 2,
+        "type_info": "Integer"
+      },
+      {
+        "name": "r!",
+        "ordinal": 3,
+        "type_info": "Float"
+      },
+      {
+        "name": "g",
+        "ordinal": 4,
+        "type_info": "Float"
+      },
+      {
+        "name": "b",
+        "ordinal": 5,
+        "type_info": "Float"
+      },
+      {
+        "name": "alpha",
+        "ordinal": 6,
+        "type_info": "Float"
+      },
+      {
+        "name": "position",
+        "ordinal": 7,
+        "type_info": "Float"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "1d3333ec6ca0fde8c20ab7350e37c4138e34fdae4e0ad6f368b8e47e43b83232"
+}

@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            SELECT \n                gl.id as \"id!\",\n                gl.color_space as \"color_space!\",\n                gl.easing_function as \"easing_function!\",\n                gl.gradient_id as \"gradient_id!\",\n                gl.gradient_order as \"gradient_order\",\n                gl.gradient_type as \"gradient_type\",\n                gl.pattern_repeat_number as \"pattern_repeat_number\",\n                gl.rotation_degree as \"rotation_degree\"\n            FROM gradient_layer gl \n            WHERE  gl.deleted = 0\n            ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer"
+      },
+      {
+        "name": "color_space!",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "easing_function!",
+        "ordinal": 2,
+        "type_info": "Text"
+      },
+      {
+        "name": "gradient_id!",
+        "ordinal": 3,
+        "type_info": "Text"
+      },
+      {
+        "name": "gradient_order",
+        "ordinal": 4,
+        "type_info": "Integer"
+      },
+      {
+        "name": "gradient_type",
+        "ordinal": 5,
+        "type_info": "Text"
+      },
+      {
+        "name": "pattern_repeat_number",
+        "ordinal": 6,
+        "type_info": "Integer"
+      },
+      {
+        "name": "rotation_degree",
+        "ordinal": 7,
+        "type_info": "Float"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7a259efc0b47d5b44e50b7585bf63817d5cd4f4dac8ff365c497b2a4504f7df1"
+}

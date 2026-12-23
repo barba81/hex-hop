@@ -1,0 +1,20 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        INSERT INTO color (id, block_id, r, g, b, alpha, name)\n        VALUES ($1, $2, $3, $4, $5, $6, $7)\n        RETURNING id AS \"id!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "a128f8094d5a6c60054e2969d3a0c890c9ff7f9cf704dd1281bbcbcdea202cab"
+}

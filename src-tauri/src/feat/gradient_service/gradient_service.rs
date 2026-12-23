@@ -55,7 +55,7 @@ pub async fn create_gradient(
     let layers: Vec<gradient_create_model::GradientLayerCreateModel> = gradient
         .layers
         .iter()
-        .map(|layer| gradient_data_mapper::build_layer_model(&layer, &gradient_id))
+        .map(|layer| gradient_data_mapper::build_layer_model(layer, &gradient_id))
         .collect();
 
     let layer_ids = gradient_create_repo::create_layers(&layers, &mut *tx).await?;
@@ -68,7 +68,7 @@ pub async fn create_gradient(
             layer
                 .stops
                 .iter()
-                .map(move |stop| gradient_data_mapper::build_creation_stop_model(&stop, layer_id))
+                .map(move |stop| gradient_data_mapper::build_creation_stop_model(stop, layer_id))
         })
         .collect();
 
@@ -92,7 +92,7 @@ pub async fn create_layer(
     let stops: Vec<gradient_create_model::GradientStopCreateModel> = layer
         .stops
         .iter()
-        .map(|stop| gradient_data_mapper::build_creation_stop_model(&stop, layer_id))
+        .map(|stop| gradient_data_mapper::build_creation_stop_model(stop, layer_id))
         .collect();
 
     gradient_create_repo::create_stops(&stops, &mut *tx).await?;
@@ -206,7 +206,7 @@ pub async fn restore_gradient(
     state: tauri::State<'_, DbState>,
     gradient_id: i64,
 ) -> Result<i64, TauriError> {
-    let mut tx = state.pool.begin().await?;
+    let tx = state.pool.begin().await?;
 
     // update
     // get gradient

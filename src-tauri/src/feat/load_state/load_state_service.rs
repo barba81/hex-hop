@@ -48,28 +48,28 @@ pub async fn load_state(
     }
 
     for color in colors_data {
-        if let Some(ref parent_palette_id) = color.parent_palette_id {
-            if let Some(palette) = palette_map.get_mut(parent_palette_id) {
-                palette
-                    .blocks
-                    .get_or_insert_with(Vec::new)
-                    .push(BlockChildResponse::Color(color));
-                continue;
-            }
+        if let Some(ref parent_palette_id) = color.parent_palette_id
+            && let Some(palette) = palette_map.get_mut(parent_palette_id)
+        {
+            palette
+                .blocks
+                .get_or_insert_with(Vec::new)
+                .push(BlockChildResponse::Color(color));
+            continue;
         }
 
         root.push(BlockResponse::Color(color));
     }
 
     for gradient in gradients {
-        if let Some(ref parent_palette_id) = gradient.parent_palette_id {
-            if let Some(palette) = palette_map.get_mut(parent_palette_id) {
-                palette
-                    .blocks
-                    .get_or_insert_with(Vec::new)
-                    .push(BlockChildResponse::Gradient(gradient));
-                continue;
-            }
+        if let Some(ref parent_palette_id) = gradient.parent_palette_id
+            && let Some(palette) = palette_map.get_mut(parent_palette_id)
+        {
+            palette
+                .blocks
+                .get_or_insert_with(Vec::new)
+                .push(BlockChildResponse::Gradient(gradient));
+            continue;
         }
 
         root.push(BlockResponse::Gradient(gradient));
@@ -77,12 +77,12 @@ pub async fn load_state(
 
     root.extend(palette_map.into_values().map(BlockResponse::Palette));
 
-    root.sort_by(|a, b| b.block_order().cmp(&a.block_order()));
+    root.sort_by_key(|b| std::cmp::Reverse(b.block_order()));
     for item in &mut root {
-        if let BlockResponse::Palette(palette) = item {
-            if let Some(blocks) = &mut palette.blocks {
-                blocks.sort_by(|a, b| b.block_order().cmp(&a.block_order()));
-            }
+        if let BlockResponse::Palette(palette) = item
+            && let Some(blocks) = &mut palette.blocks
+        {
+            blocks.sort_by_key(|b| std::cmp::Reverse(b.block_order()));
         }
     }
 

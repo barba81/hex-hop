@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO app_setting (key, value) VALUES ($1, $2)\n         ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "9d08b6883ad18c0425916674b14d25aeb9e22912f16a3f2dfac0e2a830fdfcaa"
+}

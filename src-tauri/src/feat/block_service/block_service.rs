@@ -1,8 +1,6 @@
 use crate::{
     feat::block_service::{
-        model::block_update_model::{
-            BlockChangesModel, BlockUpdateModel, ReorderBlockUpdateModel,
-        },
+        model::block_update_model::{BlockChangesModel, BlockUpdateModel, ReorderBlockUpdateModel},
         repo::{delete_repo, update_repo},
     },
     infra::error::TauriError,

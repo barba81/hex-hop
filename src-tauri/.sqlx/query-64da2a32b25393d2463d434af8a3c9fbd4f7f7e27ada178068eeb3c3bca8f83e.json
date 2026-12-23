@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        SELECT \n            ccf.id as \"id!\",\n            ccf.formula as \"formula!\",\n            ccf.formula_order as \"formula_order!\",\n            ccf.formula_name as \"formula_name!\",\n            ccf.icon_id as \"icon_id\",\n            (ccf.enabled != 0) as \"enabled!: bool\"\n        FROM color_copy_formula ccf\n        WHERE deleted = 0\n        ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "formula!",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "formula_order!",
+        "ordinal": 2,
+        "type_info": "Integer"
+      },
+      {
+        "name": "formula_name!",
+        "ordinal": 3,
+        "type_info": "Text"
+      },
+      {
+        "name": "icon_id",
+        "ordinal": 4,
+        "type_info": "Integer"
+      },
+      {
+        "name": "enabled!: bool",
+        "ordinal": 5,
+        "type_info": "Integer"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "64da2a32b25393d2463d434af8a3c9fbd4f7f7e27ada178068eeb3c3bca8f83e"
+}

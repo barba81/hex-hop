@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        UPDATE color_copy_formula\n        SET\n            formula = $1,\n            formula_order = $2,\n            formula_name = $3,\n            icon_id = $4,\n            enabled = $5\n        WHERE id = $6\n          AND deleted = 0\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "ce69e99f06999fecaed949d5706504c5cc86ff4d16c6cbb1f864eae9aa235b1b"
+}

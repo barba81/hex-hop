@@ -1,0 +1,38 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            SELECT \n                    p.id as \"id!\",\n                    p.name as \"name!\",\n                    p.block_id as \"block_id!\",\n                    b.block_order as \"block_order!\"\n                FROM palette p \n                INNER JOIN  block b ON b.id = p.block_id\n                WHERE p.id = ?1\n                AND b.deleted = 0\n                ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "block_id!",
+        "ordinal": 2,
+        "type_info": "Integer"
+      },
+      {
+        "name": "block_order!",
+        "ordinal": 3,
+        "type_info": "Integer"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "6d669f3face18b99b390eeb7e9263764727e997c13b9cfcba93c8231c577d4ef"
+}

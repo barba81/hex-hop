@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE gradient_layer SET \n        gradient_order = ?, \n        gradient_type = ?,\n        rotation_degree = ?,\n        pattern_repeat_number = ?,\n        color_space = ?,\n        easing_function = ?\n        WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "90233a8f4c0295c3ea43bcfc32a3349dc8c7288f06f5804f2fd3e9242abb7763"
+}

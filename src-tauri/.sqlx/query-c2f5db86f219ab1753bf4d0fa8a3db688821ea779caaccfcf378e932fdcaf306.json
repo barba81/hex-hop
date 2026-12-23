@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        UPDATE color \n        SET r = $1,\n            g = $2,\n            b = $3,\n            alpha = $4,\n            name = $5\n        WHERE id = $6\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "c2f5db86f219ab1753bf4d0fa8a3db688821ea779caaccfcf378e932fdcaf306"
+}

@@ -1,0 +1,62 @@
+{
+  "db_name": "SQLite",
+  "query": "\n                SELECT \n                    gl.id as \"id!\",\n                    gl.color_space as \"color_space!\",\n                    gl.easing_function as \"easing_function!\",\n                    gl.gradient_id as \"gradient_id!\",\n                    gl.gradient_order as \"gradient_order\",\n                    gl.gradient_type as \"gradient_type\",\n                    gl.pattern_repeat_number as \"pattern_repeat_number\",\n                    gl.rotation_degree as \"rotation_degree\"\n                FROM gradient_layer gl \n                INNER JOIN gradient g on g.id = gl.gradient_id\n                INNER JOIN block b on b.id = g.block_id\n                WHERE  \n                gl.deleted = 0\n                and b.deleted = 0\n                AND b.parent_palette_id=?\n                ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer"
+      },
+      {
+        "name": "color_space!",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "easing_function!",
+        "ordinal": 2,
+        "type_info": "Text"
+      },
+      {
+        "name": "gradient_id!",
+        "ordinal": 3,
+        "type_info": "Text"
+      },
+      {
+        "name": "gradient_order",
+        "ordinal": 4,
+        "type_info": "Integer"
+      },
+      {
+        "name": "gradient_type",
+        "ordinal": 5,
+        "type_info": "Text"
+      },
+      {
+        "name": "pattern_repeat_number",
+        "ordinal": 6,
+        "type_info": "Integer"
+      },
+      {
+        "name": "rotation_degree",
+        "ordinal": 7,
+        "type_info": "Float"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3167a3864f9feb22e2664cf452bd24caf4fa51d527043511dd0b9a87f2496241"
+}
