@@ -1,30 +1,14 @@
-import { getCurrentWindow } from "@tauri-apps/api/window";
 import { create } from "zustand";
 
-/** quick = the small popup window, big = the maximized window. */
-export type ViewMode = "quick" | "big";
-
 type AppStatusState = {
-  viewMode: ViewMode;
   unSavedStatus: boolean;
 };
 
 export const useAppStatusStore = create<AppStatusState>()(() => ({
-  viewMode: "quick",
   unSavedStatus: false,
 }));
 
 /* ------------------------------ actions ------------------------------ */
-
-export const setViewMode = (viewMode: ViewMode) => useAppStatusStore.setState({ viewMode });
-
-/** Maximized = big view, normal size = quick view. Covers the header buttons and any OS maximize. */
-export const watchViewMode = async () => {
-  const appWindow = getCurrentWindow();
-  const syncViewMode = async () => setViewMode((await appWindow.isMaximized()) ? "big" : "quick");
-  await syncViewMode();
-  await appWindow.onResized(() => void syncViewMode());
-};
 
 const busyQueues = new Set<string>();
 
@@ -36,7 +20,5 @@ export const setQueueBusy = (queueName: string, busy: boolean) => {
 };
 
 /* ------------------------------ selector hooks ------------------------------ */
-
-export const useViewMode = () => useAppStatusStore((state) => state.viewMode);
 
 export const useUnsavedStatus = () => useAppStatusStore((state) => state.unSavedStatus);

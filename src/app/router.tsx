@@ -1,5 +1,5 @@
 import ClipboardPage from "@/app/views/clipboard-page";
-import ComponentsGallery from "@/app/views/components-gallery";
+import ComponentsGallery from "@/app/views/components-gallery/components-gallery";
 import GradientGeneratorPage from "@/app/views/gradient-generator-page";
 import ImportExportPage from "@/app/views/import-export-page";
 import PaletteGenerator from "@/app/views/palette-generator-page";
