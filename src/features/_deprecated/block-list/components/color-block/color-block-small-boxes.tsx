@@ -6,7 +6,7 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import { Copy, Pen, Trash2 } from "lucide-react";
-import { BlenderIcon, CSSIcon, TailwindIcon } from "@/components/icons/custom-icon";
+import { BlenderIcon, CSSIcon, TailwindIcon } from "@/components/_deprecated/icons/custom-icon";
 import { BlockOutline } from "@/features/_deprecated/block-list/components/block-outline";
 import type { ColorEntity } from "@/types/color";
 import { coloBackground } from "@/features/_deprecated/block-list/utils/color-format-changer";

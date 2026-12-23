@@ -6,6 +6,8 @@ Old features from the first version of Hex Hop (one small window for everything)
 - `settings` – copy formulas and settings screens (parked, not reachable)
 - `gradient-generator` – gradients (hidden in the MVP)
 
+Old shared UI they use (the old icon set) lives in `src/components/_deprecated/`.
+
 They are **kept on purpose** to reuse code from, not deleted. Rules:
 
 - Don't build new work on top of them. New features go in `src/features/<name>/`.

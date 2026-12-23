@@ -2,7 +2,7 @@ import { useActiveCopyFormula, useCopyFormulas } from "@/stores/settings-store";
 import type { ColorCopyFormula } from "@/config/color-copy-formulas";
 import { ChevronDown, ChevronUp, Eye, EyeClosed, Plus } from "lucide-react";
 import { ColorFormulaCreator } from "@/features/_deprecated/settings/components/color-formula-creator";
-import { DynamicIconMapper } from "@/components/icons/icon-mapper";
+import { DynamicIconMapper } from "@/components/_deprecated/icons/icon-mapper";
 import { createFormula } from "@/features/_deprecated/settings/actions/create-formula";
 import { setActiveFormula } from "@/features/_deprecated/settings/actions/set-active-formula";
 import { toggleFormulaVisibility } from "@/features/_deprecated/settings/actions/update-formula";
