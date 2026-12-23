@@ -1,19 +1,14 @@
 import { create } from "zustand";
 
 type AppStatusState = {
-  appInFocus: boolean;
-  /** True while either screen's write queue has work waiting or running. */
   unSavedStatus: boolean;
 };
 
 export const useAppStatusStore = create<AppStatusState>()(() => ({
-  appInFocus: false,
   unSavedStatus: false,
 }));
 
 /* ------------------------------ actions ------------------------------ */
-
-export const setAppInFocus = (appInFocus: boolean) => useAppStatusStore.setState({ appInFocus });
 
 const busyQueues = new Set<string>();
 
@@ -25,7 +20,5 @@ export const setQueueBusy = (queueName: string, busy: boolean) => {
 };
 
 /* ------------------------------ selector hooks ------------------------------ */
-
-export const useAppInFocus = () => useAppStatusStore((state) => state.appInFocus);
 
 export const useUnsavedStatus = () => useAppStatusStore((state) => state.unSavedStatus);

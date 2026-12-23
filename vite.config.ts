@@ -1,23 +1,23 @@
-import path from "path" 
+import path from "path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import tailwindcss from '@tailwindcss/vite'
-import { visualizer } from 'rollup-plugin-visualizer'
+import tailwindcss from "@tailwindcss/vite";
+import { visualizer } from "rollup-plugin-visualizer";
 
 const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
-  
-  plugins: [react(), tailwindcss(),
+  plugins: [
+    react(),
+    tailwindcss(),
 
- visualizer({
-      open: true,           // opens the report in your browser after build
+    visualizer({
+      open: true, // opens the report in your browser after build
       gzipSize: true,
       brotliSize: true,
-      filename: 'dist/stats.html',
+      filename: "dist/stats.html",
     }),
-
   ],
   resolve: {
     alias: {
