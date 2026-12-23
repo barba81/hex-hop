@@ -49,7 +49,6 @@ const toLogical = ({ width, height }: { width: number; height: number }) => new 
 /** Where the big window was when you left it. In memory only: a restart starts from the default again. */
 let lastBigBounds: { size: PhysicalSize; position: PhysicalPosition } | null = null;
 
-
 export const openBigView = async (view: BigView = useViewStore.getState().lastBigView) => {
   const appWindow = getCurrentWindow();
 
@@ -83,7 +82,6 @@ export const toggleBigView = () =>
   useViewStore.getState().view === "quick" ? openBigView() : openQuickView();
 
 export const setSettingsTab = (settingsTab: SettingsTab) => useViewStore.setState({ settingsTab });
-
 
 export const useView = () => useViewStore((state) => state.view);
 

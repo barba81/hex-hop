@@ -11,7 +11,6 @@ type FakePositionerModule = typeof FakePositioner;
 const lastCallOrder = (spy: { mock: { invocationCallOrder: number[] } }) =>
   spy.mock.invocationCallOrder[spy.mock.invocationCallOrder.length - 1];
 
-
 const load = async () => {
   vi.resetModules();
   const store = await import("@/stores/view-store");
