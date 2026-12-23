@@ -1,6 +1,5 @@
 [package]
 name = "hex-hop"
-version = "0.1.10"
 description = "Clipboard for colors"
 authors = ["Filip"]
 edition = "2024"
