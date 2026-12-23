@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Bell, Copy, Pipette, Plus, Search, Settings, Trash2 } from "lucide-react";
+import ViewSizeButton from "@/app/view-size-button";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -37,11 +38,10 @@ import { ThemeToggleButton, ThemeToggleButton2 } from "@/components/theme/theme-
 import MacHeaderButton from "@/components/window-controls/mac-header-button";
 import WindowsHeaderButton from "@/components/window-controls/windows-header-button";
 import GradientIcon from "@/components/icons/gradient-icon";
-import { BlenderIcon, CSSIcon, TailwindIcon } from "@/components/icons/custom-icon";
 
 /**
  * Dev-only gallery of the shared components, instead of Storybook. Open it with Cmd/Ctrl+Shift+K
- * (see app/dev-shortcuts.ts). When you add a component to src/components, add a section here.
+ * (see dev-shortcuts.ts next to this file). When you add a component to src/components, add a section here.
  */
 
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
@@ -175,6 +175,12 @@ const ComponentsGallery = () => (
       </ContextMenu>
     </Section>
 
+    <Section title="Quick / big view switch (live)">
+      <Row>
+        <ViewSizeButton />
+      </Row>
+    </Section>
+
     <Section title="Theme toggles">
       <Row>
         <ThemeToggleButton />
@@ -196,9 +202,6 @@ const ComponentsGallery = () => (
     <Section title="Icons">
       <Row>
         <GradientIcon size={20} />
-        <TailwindIcon />
-        <CSSIcon />
-        <BlenderIcon />
       </Row>
     </Section>
 

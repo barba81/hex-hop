@@ -33,6 +33,8 @@ block = "0.1"
 [profile.release]
 panic = "abort"     # removes unwinding tables
 codegen-units = 1   # better optimization, slower build
-lto = true           # link-time optimization, often the biggest single win
+# "thin", not true: full LTO with the lib's crate-type list (staticlib + cdylib + rlib) fails with
+# "failed to load bitcode of module window_vibrancy…". Thin LTO keeps most of the size/speed win.
+lto = "thin"
 opt-level = "z"      # optimize for size over speed ("s" is a lighter version of this)
 strip = true   
