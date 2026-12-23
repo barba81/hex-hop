@@ -8,7 +8,6 @@ import { moveWindow, Position } from "@tauri-apps/plugin-positioner";
 import { bigWindowDefaultSize, bigWindowMinSize, quickWindowSize } from "@/config/constants";
 import { create } from "zustand";
 
-/** Every screen of the app, shown by app/router.tsx. Plain state, no router library: the app decides what "back" means. */
 export type View =
   | "quick"
   | "clipboard"
@@ -19,7 +18,6 @@ export type View =
   | "settings"
   | "components";
 
-/** Every view except the quick one: they show in the big (maximized) window. */
 export type BigView = Exclude<View, "quick">;
 
 export type SettingsTab = "color-block" | "gradient-block" | "palette-block" | "danger-settings";
@@ -51,27 +49,24 @@ const toLogical = ({ width, height }: { width: number; height: number }) => new 
 /** Where the big window was when you left it. In memory only: a restart starts from the default again. */
 let lastBigBounds: { size: PhysicalSize; position: PhysicalPosition } | null = null;
 
-/**
- * Quick → the last big view, in a resizable window at its last size (first time: default, centered).
- * Big → the quick view, in the small fixed window at the top right. Never maximizes.
- */
-export const toggleBigView = async () => {
-  const { view, lastBigView } = useViewStore.getState();
+
+export const openBigView = async (view: BigView = useViewStore.getState().lastBigView) => {
   const appWindow = getCurrentWindow();
 
-  if (view === "quick") {
-    setView(lastBigView);
-    await appWindow.setResizable(true);
-    await appWindow.setMinSize(toLogical(bigWindowMinSize));
-    if (lastBigBounds) {
-      await appWindow.setSize(lastBigBounds.size);
-      await appWindow.setPosition(lastBigBounds.position);
-    } else {
-      await appWindow.setSize(toLogical(bigWindowDefaultSize));
-      await appWindow.center();
-    }
-    return;
+  setView(view);
+  await appWindow.setResizable(true);
+  await appWindow.setMinSize(toLogical(bigWindowMinSize));
+  if (lastBigBounds) {
+    await appWindow.setSize(lastBigBounds.size);
+    await appWindow.setPosition(lastBigBounds.position);
+  } else {
+    await appWindow.setSize(toLogical(bigWindowDefaultSize));
+    await appWindow.center();
   }
+};
+
+export const openQuickView = async () => {
+  const appWindow = getCurrentWindow();
 
   // The user may have maximized it themselves; remember the normal size, not the maximized one.
   if (await appWindow.isMaximized()) await appWindow.unmaximize();
@@ -84,9 +79,11 @@ export const toggleBigView = async () => {
   await moveWindow(Position.TopRight);
 };
 
+export const toggleBigView = () =>
+  useViewStore.getState().view === "quick" ? openBigView() : openQuickView();
+
 export const setSettingsTab = (settingsTab: SettingsTab) => useViewStore.setState({ settingsTab });
 
-/* ------------------------------ selector hooks ------------------------------ */
 
 export const useView = () => useViewStore((state) => state.view);
 
