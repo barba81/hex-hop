@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        UPDATE block\n        SET deleted = 0\n        WHERE id = (\n            SELECT block_id FROM palette WHERE id = ?\n        )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "43df8f328d6d859bfe4ac718179788ce7881cc528fd3cf5d326a95c09a870662"
+}

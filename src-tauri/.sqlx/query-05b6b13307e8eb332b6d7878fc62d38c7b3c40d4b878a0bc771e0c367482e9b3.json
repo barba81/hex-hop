@@ -1,0 +1,20 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO block (parent_palette_id, block_order) \n        VALUES (\n            $1, \n            (SELECT COALESCE(MAX(block_order), 0) + 1 FROM block WHERE parent_palette_id IS $1 AND deleted=0)\n        ) RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "05b6b13307e8eb332b6d7878fc62d38c7b3c40d4b878a0bc771e0c367482e9b3"
+}

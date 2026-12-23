@@ -1,0 +1,84 @@
+# Checks every PR and every push to main. A PR should only be merged when both jobs are green.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A new push to the same PR cancels the run that is still going for the older commit.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend (format, lint, test, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.0.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Prettier
+        run: pnpm format:check
+
+      - name: ESLint
+        run: pnpm lint
+
+      - name: Tests
+        run: pnpm test
+
+      # Also type-checks (tsc) before bundling.
+      - name: Build
+        run: pnpm build
+
+  rust:
+    name: Rust (fmt, clippy, test)
+    # macOS: the main target, and most platform code (vibrancy, color picker) is macOS-only.
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: src-tauri
+    env:
+      # sqlx checks queries at compile time: use the saved query data in src-tauri/.sqlx
+      # instead of a database. Refresh it with `cargo sqlx prepare` after changing a query.
+      SQLX_OFFLINE: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      # Tauri embeds ../dist when compiling; a placeholder is enough to check the Rust code.
+      - name: Placeholder frontend
+        run: mkdir -p ../dist && echo '<!doctype html>' > ../dist/index.html
+
+      - name: rustfmt
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Tests
+        run: cargo test

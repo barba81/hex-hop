@@ -1,3 +1,5 @@
+// Service folders contain a module with the same name (feat/block_service/block_service.rs).
+#![allow(clippy::module_inception)]
 #![cfg_attr(
     all(not(debug_assertions), target_os = "windows"),
     windows_subsystem = "windows"

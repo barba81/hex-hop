@@ -1,0 +1,20 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            INSERT INTO gradient_layer \n            (\n                gradient_order, \n                gradient_id,\n                gradient_type,\n                rotation_degree,\n                pattern_repeat_number,\n                color_space,\n                easing_function \n            ) \n            VALUES ($1, $2, $3, $4, $5, $6, $7) \n            RETURNING id as \"id!\" \n            ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer"
+      }
+    ],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "ad56e8b452447356760729bb837ece23c1201198c19beb6a541aaafe0b49a29e"
+}

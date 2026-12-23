@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE block\n            SET deleted = $2\n            WHERE block.id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "a1eb676cc19447be85101c7a0eebfcba2fca29951bd8a813d7838ee8f66b46de"
+}

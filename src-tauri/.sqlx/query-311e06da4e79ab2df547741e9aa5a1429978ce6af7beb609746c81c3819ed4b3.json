@@ -1,0 +1,44 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            SELECT \n                g.id as \"id!\",\n                g.name as \"name!\",\n                g.block_id as \"block_id\",\n                b.block_order as \"block_order\",\n                b.parent_palette_id as \"parent_palette_id\"\n            FROM gradient g \n            INNER JOIN  block b ON b.id = g.block_id\n            AND b.deleted = 0  and b.parent_palette_id = ?\n            ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "name!",
+        "ordinal": 1,
+        "type_info": "Text"
+      },
+      {
+        "name": "block_id",
+        "ordinal": 2,
+        "type_info": "Integer"
+      },
+      {
+        "name": "block_order",
+        "ordinal": 3,
+        "type_info": "Integer"
+      },
+      {
+        "name": "parent_palette_id",
+        "ordinal": 4,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "311e06da4e79ab2df547741e9aa5a1429978ce6af7beb609746c81c3819ed4b3"
+}

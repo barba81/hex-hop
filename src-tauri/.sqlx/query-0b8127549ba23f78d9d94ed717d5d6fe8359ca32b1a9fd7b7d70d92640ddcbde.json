@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        SELECT \n            c.id                AS \"id!\",\n            c.r                 AS \"r!\",\n            c.g                 AS \"g!\",\n            c.b                 AS \"b!\",\n            c.alpha             AS \"alpha\",       \n            c.name              AS \"name!\",\n            c.block_id          AS \"block_id!\",\n            b.block_order       AS \"block_order!\",\n            b.parent_palette_id AS \"parent_palette_id\",\n            'color' AS \"kind!\"\n        FROM color c \n        INNER JOIN block b ON b.id = c.block_id \n        WHERE b.deleted = 0 and b.parent_palette_id = ?\n        ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Text"
+      },
+      {
+        "name": "r!",
+        "ordinal": 1,
+        "type_info": "Float"
+      },
+      {
+        "name": "g!",
+        "ordinal": 2,
+        "type_info": "Float"
+      },
+      {
+        "name": "b!",
+        "ordinal": 3,
+        "type_info": "Float"
+      },
+      {
+        "name": "alpha",
+        "ordinal": 4,
+        "type_info": "Float"
+      },
+      {
+        "name": "name!",
+        "ordinal": 5,
+        "type_info": "Text"
+      },
+      {
+        "name": "block_id!",
+        "ordinal": 6,
+        "type_info": "Integer"
+      },
+      {
+        "name": "block_order!",
+        "ordinal": 7,
+        "type_info": "Integer"
+      },
+      {
+        "name": "parent_palette_id",
+        "ordinal": 8,
+        "type_info": "Text"
+      },
+      {
+        "name": "kind!",
+        "ordinal": 9,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "0b8127549ba23f78d9d94ed717d5d6fe8359ca32b1a9fd7b7d70d92640ddcbde"
+}

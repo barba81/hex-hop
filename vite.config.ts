@@ -12,12 +12,14 @@ export default defineConfig(async () => ({
     react(),
     tailwindcss(),
 
-    visualizer({
-      open: true, // opens the report in your browser after build
-      gzipSize: true,
-      brotliSize: true,
-      filename: "dist/stats.html",
-    }),
+    // Bundle size report, only on request: `pnpm build:analyze` (opens dist/stats.html in the browser).
+    process.env.ANALYZE &&
+      visualizer({
+        open: true,
+        gzipSize: true,
+        brotliSize: true,
+        filename: "dist/stats.html",
+      }),
   ],
   resolve: {
     alias: {

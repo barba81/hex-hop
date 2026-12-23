@@ -1,8 +1,7 @@
 [package]
 name = "hex-hop"
-version = "0.1.10"
-description = "hex hop"
-authors = ["barbar"]
+description = "Clipboard for colors"
+authors = ["Filip"]
 edition = "2024"
 
 [lib]

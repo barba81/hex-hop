@@ -1,0 +1,20 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE block\n         SET deleted = 1\n         WHERE deleted = 0\n           AND id NOT IN (SELECT block_id FROM gradient)\n         RETURNING id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Integer"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b56976abf57ac384b8ab17d0567c59192df617e8010c34a1fc308887f89cbace"
+}

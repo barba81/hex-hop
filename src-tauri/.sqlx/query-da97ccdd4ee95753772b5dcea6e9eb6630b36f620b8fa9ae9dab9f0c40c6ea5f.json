@@ -1,0 +1,20 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO gradient_stop \n            (gradient_order, \n            layer_Id,\n            r,g,b,alpha,position\n            ) VALUES ($1, $2, $3, $4, $5, $6, $7)  RETURNING id as \"id!\" ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Integer"
+      }
+    ],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "da97ccdd4ee95753772b5dcea6e9eb6630b36f620b8fa9ae9dab9f0c40c6ea5f"
+}

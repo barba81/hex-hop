@@ -189,7 +189,7 @@ export default [
   // Deprecated code: warn wherever new code still leans on it (see src/features/_deprecated/README.md)
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/features/_deprecated/**"],
+    ignores: ["src/features/_deprecated/**", "src/components/_deprecated/**"],
     rules: {
       // The typescript-eslint copy of the rule, so it doesn't replace the "no ../ imports" rule above.
       "@typescript-eslint/no-restricted-imports": [
@@ -199,6 +199,10 @@ export default [
             {
               group: ["@/features/_deprecated/**"],
               message: "Deprecated feature: move what you need into a new feature instead of importing it.",
+            },
+            {
+              group: ["@/components/_deprecated/**"],
+              message: "Deprecated component (old design): only the deprecated features should use it.",
             },
           ],
         },

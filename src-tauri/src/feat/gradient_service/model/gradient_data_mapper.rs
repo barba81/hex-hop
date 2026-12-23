@@ -64,7 +64,7 @@ pub fn build_creation_stop_model(
 ) -> GradientStopCreateModel {
     GradientStopCreateModel {
         gradient_order: stop_request.gradient_order,
-        layer_id: layer_id,
+        layer_id,
         r: stop_request.r,
         g: stop_request.g,
         b: stop_request.b,

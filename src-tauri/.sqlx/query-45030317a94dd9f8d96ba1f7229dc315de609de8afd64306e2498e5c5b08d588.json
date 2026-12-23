@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE block \n        SET parent_palette_id = $1 ,  \n            block_order = $2\n        WHERE id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "45030317a94dd9f8d96ba1f7229dc315de609de8afd64306e2498e5c5b08d588"
+}

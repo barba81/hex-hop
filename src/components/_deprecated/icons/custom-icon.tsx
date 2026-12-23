@@ -1,6 +1,6 @@
-import CSSLogo from "@/assets/Official_CSS_Logo.svg";
-import Blender from "@/assets/Blender_logo_no_text.svg";
-import Tailwind from "@/assets/Tailwind_CSS_Logo.svg";
+import CSSLogo from "@/components/_deprecated/icons/svg/Official_CSS_Logo.svg";
+import Blender from "@/components/_deprecated/icons/svg/Blender_logo_no_text.svg";
+import Tailwind from "@/components/_deprecated/icons/svg/Tailwind_CSS_Logo.svg";
 
 export const CSSIcon = (_props: { size?: number }) => {
   return <img src={CSSLogo} alt="CSS" />;

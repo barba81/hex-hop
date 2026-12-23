@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE gradient_stop SET \n        gradient_order = ?, \n        r = ?,\n        g = ?,\n        b = ?,\n        alpha = ?,\n        position = ?\n        WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "b2db9b44c164f2a50fe749da2ebb1061d7f9bd52c09aaa96473cd05b21078410"
+}

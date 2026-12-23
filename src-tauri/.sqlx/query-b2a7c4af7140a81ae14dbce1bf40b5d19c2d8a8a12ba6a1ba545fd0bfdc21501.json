@@ -1,0 +1,20 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        INSERT INTO color_copy_formula (id, formula, formula_order, formula_name, enabled, icon_id)\n        VALUES ($1, $2, $3, $4, $5, $6)\n        RETURNING id AS \"id!\"\n        ",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!",
+        "ordinal": 0,
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "b2a7c4af7140a81ae14dbce1bf40b5d19c2d8a8a12ba6a1ba545fd0bfdc21501"
+}

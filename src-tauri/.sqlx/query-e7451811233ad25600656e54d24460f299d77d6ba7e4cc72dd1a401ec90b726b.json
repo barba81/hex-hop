@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE gradient_stop\n        SET deleted = 1\n        WHERE layer_id IN (\n            SELECT id \n            FROM gradient_layer \n            WHERE gradient_id = ?\n        );",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "e7451811233ad25600656e54d24460f299d77d6ba7e4cc72dd1a401ec90b726b"
+}

@@ -1,0 +1,48 @@
+# Dependabot: opens PRs that update dependencies. CI runs on each PR like on any other.
+# Docs: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+
+updates:
+  # Frontend: package.json + pnpm-lock.yaml (pnpm uses the "npm" ecosystem)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Same as minimumReleaseAge in pnpm-workspace.yaml: don't propose versions younger than 7 days,
+    # or pnpm would refuse to install them and the PR would fail.
+    cooldown:
+      default-days: 7
+    groups:
+      # One PR for all small updates; major versions still come one by one (they may need code changes).
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+
+  # Backend: src-tauri/Cargo.toml + Cargo.lock
+  - package-ecosystem: "cargo"
+    directory: "/src-tauri"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-minor-and-patch:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+
+  # The versions of actions used in .github/workflows (once CI is added)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(ci)"

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM color_copy_formula WHERE deleted = 1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "db762fc8c1d991cf2ad972e4cb45c2f9e90ed1cac6853e6238319125628549c7"
+}
