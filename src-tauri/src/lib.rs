@@ -4,8 +4,9 @@
 )]
 use tauri::Manager;
 
-pub mod infra;
-pub mod state;
+pub mod db;
+pub mod error;
+pub mod window;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -24,14 +25,11 @@ pub fn run() {
         .plugin(tauri_plugin_single_instance::init(|_app, _args, _cwd| {}))
         .plugin(tauri_plugin_positioner::init())
         .setup(|app| {
-            tauri::async_runtime::block_on(async {
-                infra::db::init_database(app)
-                    .await
-                    .expect("Failed to initialize database and migrations");
-            });
+            tauri::async_runtime::block_on(db::init_database(app))?;
 
-            let window = app.get_webview_window("main").unwrap();
-            infra::mac_background::transparent_background(window).unwrap();
+            if let Some(main_window) = app.get_webview_window("main") {
+                window::transparent_background(&main_window);
+            }
 
             Ok(())
         })

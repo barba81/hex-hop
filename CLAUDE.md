@@ -17,7 +17,7 @@ We are rebuilding it mostly from scratch, including the database. Keep it simple
 - No generic `E: sqlx::Executor` functions. Take `&SqlitePool` or `&mut SqliteConnection`.
 - Add a command only when the UI calls it. Prefer one `save_x` over separate create, update and restore commands.
 - Several writes that belong together go in one transaction.
-- Commands return `AppResult<T>` (`src/infra/error.rs`, uses `thiserror`). New kinds of errors are new `AppError` variants. No `unwrap()` or `expect()` outside startup.
+- Commands return `AppResult<T>` (`src/error.rs`, uses `thiserror`). New kinds of errors are new `AppError` variants. No `unwrap()` or `expect()` outside startup.
 - Schema changes are new files in `migrations/`. Never edit a migration that is already merged.
 - Use the checked macros (`query!`, `query_as!`). After changing a query, run `cargo sqlx prepare` and commit `.sqlx/`.
 
