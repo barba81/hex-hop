@@ -13,7 +13,7 @@ import prettier from "eslint-config-prettier";
 export default [
   // Ignore generated/build files
   {
-    ignores: ["dist/**", "src-tauri/**", "_scratch/**", ".agents/**"],
+    ignores: ["dist/**", "src-tauri/**", "_scratch/**", ".agents/**", ".claude/**"],
   },
 
   // ESLint recommended JavaScript rules
