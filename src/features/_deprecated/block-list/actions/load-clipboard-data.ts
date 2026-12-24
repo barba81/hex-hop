@@ -1,4 +1,4 @@
-import { startupApi } from "@/api/startup-api";
+import { startupApi } from "@/features/_deprecated/block-list/api/startup-api";
 import { setAll, setLoadStatus } from "@/stores/blocks-store";
 import { setActiveCopyFormulaId, setFormulas } from "@/stores/settings-store";
 

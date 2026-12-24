@@ -3,3 +3,4 @@ src-tauri
 _scratch
 pnpm-lock.yaml
 skills-lock.json
+.claude
