@@ -3,12 +3,13 @@ use sqlx::sqlite::SqliteConnectOptions;
 use std::str::FromStr;
 use tauri::{App, Manager};
 
+use crate::infra::error::AppResult;
 use crate::state::DbState;
 
 /// A new file on purpose: "hex-hop.db" has the old schema (see src-tauri/_deprecated/) and is left alone.
 const DATA_BASE_NAME: &str = "hex-hop-v2.db";
 
-pub async fn init_database(app: &App) -> Result<(), Box<dyn std::error::Error>> {
+pub async fn init_database(app: &App) -> AppResult<()> {
     let app_dir = app.path().app_data_dir()?;
     if !app_dir.exists() {
         std::fs::create_dir_all(&app_dir)?;
