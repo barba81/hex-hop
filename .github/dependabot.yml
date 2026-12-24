@@ -7,8 +7,8 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "cron"
+      cronjob: "0 5 3 * *" # 3rd of every month, 05:00 UTC
     # Same as minimumReleaseAge in pnpm-workspace.yaml: don't propose versions younger than 7 days,
     # or pnpm would refuse to install them and the PR would fail.
     cooldown:
@@ -25,8 +25,8 @@ updates:
   - package-ecosystem: "cargo"
     directory: "/src-tauri"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "cron"
+      cronjob: "0 5 3 * *" # 3rd of every month, 05:00 UTC
     cooldown:
       default-days: 7
     groups:
@@ -40,7 +40,8 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "cron"
+      cronjob: "0 5 3 * *" # 3rd of every month, 05:00 UTC
     groups:
       github-actions:
         patterns: ["*"]

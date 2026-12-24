@@ -2,9 +2,12 @@
 
 Old features from the first version of Hex Hop (one small window for everything):
 
-- `block-list` – the clipboard color list (still shown in the quick view)
+- `block-list` – the clipboard color list (parked, not reachable)
 - `settings` – copy formulas and settings screens (parked, not reachable)
 - `gradient-generator` – gradients (hidden in the MVP)
+
+The Rust commands they call are parked too, in `src-tauri/_deprecated/`, so these features can't load or
+save data as they are.
 
 Old shared UI they use (the old icon set) lives in `src/components/_deprecated/`.
 
