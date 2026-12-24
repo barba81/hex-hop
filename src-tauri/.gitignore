@@ -7,3 +7,5 @@
 /gen/schemas
 
 *.env
+# Committed on purpose: only holds the database name, no secrets
+!/.env

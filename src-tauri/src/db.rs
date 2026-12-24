@@ -5,10 +5,9 @@ use tauri::{App, Manager};
 
 use crate::error::AppResult;
 
-/// A new file on purpose: "hex-hop.db" has the old schema (see src-tauri/_deprecated/) and is left alone.
-const DATA_BASE_NAME: &str = "hex-hop-v2.db";
+/// Comes from `src-tauri/.env`, read by `build.rs` when the app is compiled.
+const DATA_BASE_NAME: &str = env!("DATABASE_NAME");
 
-/// The database connection every command can ask for with `db: tauri::State<'_, DbState>`.
 pub struct DbState {
     pub pool: SqlitePool,
 }

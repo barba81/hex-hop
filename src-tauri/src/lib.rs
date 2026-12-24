@@ -17,7 +17,6 @@ pub fn run() {
     let builder = tauri::Builder::default();
 
     builder
-        // Add commands here only when the UI needs them. The old ones are in src-tauri/_deprecated/.
         .invoke_handler(tauri::generate_handler![])
         .plugin(tauri_plugin_prevent_default::debug())
         .plugin(tauri_plugin_os::init())
